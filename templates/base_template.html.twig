@@ -1,27 +1,43 @@
 <!DOCTYPE html>
 <html lang="{{ constant('WEBSITE_LANGUAGE') }}">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="CSS/styles.css">
-        <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
-        <meta name="description" content="{% if description is defined %} {{ description }} {% else %} {{ constant('WEBSITE_DESCRIPTION') }} {% endif %}">
-        {% block css %} {% endblock %}
-        <title>{% block title %}{{ constant('WEBSITE_TITLE') }}{% endblock %}</title>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    {% block css %}{% endblock %}
+    <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
+</head>
+<body class="container">
 
-    <body class="container">   
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="index.php">{{ constant('WEBSITE_TITLE') }}</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link {% if menu == 'accueil' %}active{% endif %}" href="index.php">Accueil</a>
+                        </li>
+                        {# Les prochaines pages s'ajoutent ici #}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-        <header>
-        </header>
+    <main>
+        <h1 class="my-4">{{ titre_page }}</h1>
 
-        {% block content %}
-        {% endblock %}
+        {% block content %}{% endblock %}
+    </main>
 
-        <footer>
-    
-        </footer>
-
-        {% block script %} {% endblock %}
-    </body>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/messcripts.js"></script>
+    {% block script %}{% endblock %}
+</body>
 </html>
