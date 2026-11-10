@@ -7,6 +7,9 @@ class ControllerFactory {
             case 'accueil':
                 $controller = new ControllerAccueil($twig, $loader);
                 break;
+            case 'calendrier':
+                $controller = new ControllerCalendrier($twig, $loader);
+                break;
             default:
                 throw new Exception("Le contrôleur $controllerName n'existe pas");
         }

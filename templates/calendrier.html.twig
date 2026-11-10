@@ -1,0 +1,26 @@
+{% extends 'base_template.html.twig' %}
+
+{% block content %}
+
+<div id="calendrier"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const calendrier = new FullCalendar.Calendar(
+    document.getElementById('calendrier'), {
+      initialView: 'dayGridWeek',
+      firstDay: 1,
+      headerToolbar: {
+        left: 'prev,next',
+        center: 'title',
+        right: ''
+      },
+      buttonText: { today: "Aujourd'hui" },
+      events: []
+    }
+  );
+  calendrier.render();
+});
+</script>
+{% endblock %}
