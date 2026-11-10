@@ -11,10 +11,13 @@ require_once 'config/twig.php';
 
 //Ajout du modèle qui gère la connexion mysql
 require_once 'modeles/bd.class.php';
+//Ajout du modèle qui gère les requêtes sql pour les utilisateur
+require_once 'modeles/utilisateur.class.php';
 
 
 //Ajout des contrôleurs
 require_once 'controllers/controller.class.php';
 require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_accueil.class.php';
+require_once 'controllers/controller_inscription.class.php';
 ?>
