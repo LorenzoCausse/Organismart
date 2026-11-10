@@ -9,7 +9,7 @@
     {% block css %}{% endblock %}
     <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
 </head>
-<body class="container">
+<body>
 
     <header>
         <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
@@ -30,7 +30,7 @@
         </nav>
     </header>
 
-    <main>
+    <main class="container">
         <h1 class="my-4">{{ titre_page }}</h1>
 
         {% block content %}{% endblock %}
