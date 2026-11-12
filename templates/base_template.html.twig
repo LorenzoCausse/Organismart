@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" type="text/css" href="CSS/style.css">
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     {% block css %}{% endblock %}
     <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
 </head>

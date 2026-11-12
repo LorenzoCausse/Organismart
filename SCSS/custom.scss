@@ -1,0 +1,15 @@
+// scss/custom.scss
+
+// 1. Fonctions (obligatoire avant les overrides)
+@import "../node_modules/bootstrap/scss/functions";
+
+// 2. Tes overrides de variables
+$primary: #c300dd;
+
+// 3. Tout Bootstrap (inclut variables, maps, mixins, root, etc.)
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 4. Ton propre CSS
+.mycolor {
+    color: $primary;
+}
