@@ -34,4 +34,11 @@ class Utilisateur {
             'mdp' => password_hash($motDePasse, PASSWORD_BCRYPT),
         ]);
     }
+
+    // Récupérer la combinaison identifiant et mot de passe à partir d'un identifiant
+    public function recuperer(string $identifiant) {
+        $pdoStatement = $this->pdo->prepare('SELECT identifiant, motDePasse FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
+        $pdoStatement->execute(['identifiant' => $identifiant]);
+        return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+    }
 }

@@ -3,7 +3,7 @@
 {% block content %}
     <div class="container mt-4">
 
-        {% if succes %}
+        {% if success %}
             <div class="alert alert-success">Inscription réussie !</div>
         {% endif %}
 
@@ -20,13 +20,11 @@
         <form method="post" action="">
             <div class="mb-3">
                 <label for="identifiant" class="form-label">Identifiant</label>
-                <input type="text" class="form-control" id="identifiant" name="identifiant"
-                       value="{{ valeurs.identifiant }}" maxlength="100" required>
+                <input type="text" class="form-control" id="identifiant" name="identifiant" maxlength="100" required>
             </div>
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email"
-                       value="{{ valeurs.email }}" maxlength="100" required>
+                <input type="email" class="form-control" id="email" name="email" maxlength="100" required>
             </div>
             <div class="mb-3">
                 <label for="motDePasse" class="form-label">Mot de passe</label>
