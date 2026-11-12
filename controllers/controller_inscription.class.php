@@ -8,9 +8,7 @@ class ControllerInscription extends Controller {
 
     public function afficher(): void {
         $erreurs = [];
-        $succes = false;
-        $identifiant = '';
-        $email = '';
+        $success = false;
 
         $post = $this->getPost();
 
@@ -62,7 +60,7 @@ class ControllerInscription extends Controller {
             // Tout est bon : on enregistre
             if (empty($erreurs)) {
                 $utilisateur->creer($identifiant, $email, $mdp);
-                $succes = true;
+                $success = true;
                 $identifiant = '';
                 $email = '';
             }
@@ -73,8 +71,7 @@ class ControllerInscription extends Controller {
             'menu' => 'inscription',
             'titre_page' => 'Inscription',
             'erreurs' => $erreurs,
-            'succes' => $succes,
-            'valeurs' => ['identifiant' => $identifiant, 'email' => $email],
+            'success' => $success,
         ]);
     }
 }

@@ -20,4 +20,5 @@ require_once 'controllers/controller.class.php';
 require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_accueil.class.php';
 require_once 'controllers/controller_inscription.class.php';
+require_once 'controllers/controller_connexion.class.php';
 ?>
