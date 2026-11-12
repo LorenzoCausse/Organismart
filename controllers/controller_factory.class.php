@@ -9,6 +9,7 @@ class ControllerFactory {
                 break;
             case 'calendrier':
                 $controller = new ControllerCalendrier($twig, $loader);
+                break;
             case 'inscription':
                 $controller = new ControllerInscription($twig, $loader);
                 break;
