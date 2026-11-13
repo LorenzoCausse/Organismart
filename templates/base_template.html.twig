@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ constant('WEBSITE_LANGUAGE') }}">
+<html lang="{{ config['website']['language'] }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
+    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ config['website']['description'] }}{% endif %}">
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="CSS/style.css">
     {% block css %}{% endblock %}
-    <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
+    <title>{{ titre_page }} - {{ config['website']['title'] }}</title>
 </head>
 <body>
 
     <header>
         <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
             <div class="container-fluid">
-                <a class="navbar-brand fw-bold" href="index.php">{{ constant('WEBSITE_TITLE') }}</a>
+                <a class="navbar-brand fw-bold" href="index.php">{{ config['website']['title'] }}</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
