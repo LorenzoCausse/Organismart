@@ -1,0 +1,40 @@
+{% extends 'base_template.html.twig' %}
+
+{% block content %}
+    <div class="container mt-4">
+
+        {% if success %}
+            <div class="alert alert-success">Inscription réussie !</div>
+        {% endif %}
+
+        {% if erreurs is not empty %}
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    {% for erreur in erreurs %}
+                        <li>{{ erreur }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="post" action="">
+            <div class="mb-3">
+                <label for="identifiant" class="form-label">Identifiant</label>
+                <input type="text" class="form-control" id="identifiant" name="identifiant" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+                <label for="motDePasse" class="form-label">Mot de passe</label>
+                <input type="password" class="form-control" id="motDePasse" name="motDePasse" minlength="12" required>
+            </div>
+            <div class="mb-3">
+                <label for="confirmation" class="form-label">Confirmer le mot de passe</label>
+                <input type="password" class="form-control" id="confirmation" name="confirmation" minlength="12" required>
+            </div>
+            <button type="submit" class="btn btn-primary">S'inscrire</button>
+        </form>
+    </div>
+{% endblock %}
