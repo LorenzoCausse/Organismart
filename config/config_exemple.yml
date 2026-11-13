@@ -1,0 +1,11 @@
+db :
+  host: ''
+  user: ''
+  password: ''
+  name: ''
+  prefixe_table: ''
+website:
+  title: 'Organismart'
+  version: '0.1'
+  description: 'Un calendrier intelligent'
+  language: 'fr'
