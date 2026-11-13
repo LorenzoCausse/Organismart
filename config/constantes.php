@@ -1,11 +1,13 @@
 <?php
-    define('DB_HOST', 'lakartxela.iutbayonne.univ-pau.fr');
-    define('DB_NAME', 'tpruilh_bd');
-    define('DB_USER', 'tpruilh_bd');
-    define('DB_PASS', 'tpruilh_bd');
+    use Symfony\Component\Yaml\Yaml;
 
-    define('WEBSITE_TITLE', 'Organismart');
-    define('WEBSITE_VERSION', '0.1');
-    define('WEBSITE_DESCRIPTION', 'Un calendrier intelligent');
-    define('WEBSITE_LANGUAGE', 'fr');
+    $configFile = __DIR__ . "/config.yml";
+
+    if (!file_exists($configFile)) {
+        throw new Exception("Le fichier de configuration {$configFile} est introuvable.");
+    }
+
+    $config = Yaml::parseFile($configFile);
+
+    $GLOBALS['config'] = $config;
 ?>

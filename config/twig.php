@@ -23,6 +23,6 @@ $twig->addExtension(new \Twig\Extension\DebugExtension());
 //Ajout de l'extension d'internationalisation qui permet d'utiliser les filtres de date dans twig
 $twig->addExtension(new IntlExtension());
 
-//Variable global permet d'avoir le nom du site dnas toute les templates
-$twig->addGlobal('site_nom', WEBSITE_TITLE);
+//Variable global permet d'avoir la config dans toute les templates
+$twig->addGlobal('config', $GLOBALS['config']);
 ?>
