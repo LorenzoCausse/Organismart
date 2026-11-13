@@ -9,5 +9,15 @@
 
     $config = Yaml::parseFile($configFile);
 
-    $GLOBALS['config'] = $config;
+    define('DB_HOST', $config['db']['host']);
+    define('DB_NAME', $config['db']['name']);
+    define('DB_USER', $config['db']['user']);
+    define('DB_PASS', $config['db']['password']);
+    define('DB_PREFIXE', $config['db']['prefixe_table']);
+
+    define('WEBSITE_TITLE', $config['website']['title']);
+    define('WEBSITE_VERSION', $config['website']['version']);
+    define('WEBSITE_DESCRIPTION', $config['website']['description']);
+    define('WEBSITE_LANGUAGE', $config['website']['language']);
+
 ?>
