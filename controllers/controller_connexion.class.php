@@ -14,8 +14,8 @@ class ControllerConnexion extends Controller {
 
         // Si le formulaire a bien été envoyé alors :
         if ($post != null) {
-            $identifiant = trim($post['identifiant']);
-            $mdp         = $post['motDePasse'];
+            $identifiant = $post['identifiant'];
+            $mdp = $post['motDePasse'];
 
             if ($identifiant == '' || $mdp == '') {
                 $erreurs[] = 'Veuillez remplir tous les champs.';
