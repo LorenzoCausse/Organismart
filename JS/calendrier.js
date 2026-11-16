@@ -1,0 +1,56 @@
+document.addEventListener('DOMContentLoaded', function () {
+  const element = document.getElementById('calendrier');
+  const dialogue = document.getElementById('detail-evenement');
+  const format = { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' };
+
+  document.getElementById('detail-fermer').addEventListener('click', () => dialogue.close());
+
+  const calendrier = new FullCalendar.Calendar(element, {
+    initialView: 'timeGridWeek',
+    locale: 'fr',
+    firstDay: 1,
+    height: 'auto',
+    headerToolbar: { left: 'prev,next', center: 'title', right: 'today' },
+    buttonText: { today: "Aujourd'hui" },
+
+    slotMinTime: element.dataset.debut,
+    slotMaxTime: element.dataset.fin,
+    slotDuration: '00:30:00',
+    slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+    allDaySlot: false,
+    nowIndicator: true,
+
+    events: element.dataset.url,
+
+    eventClick: function (info) {
+      const e = info.event;
+      document.getElementById('detail-titre').textContent = e.title;
+      document.getElementById('detail-horaire').textContent =
+        e.start.toLocaleString('fr-FR', format) +
+        (e.end ? ' → ' + e.end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '');
+      document.getElementById('detail-desc').textContent = e.extendedProps.desc ?? '';
+      document.getElementById('detail-lieu').textContent = 'Lieu : ' + (e.extendedProps.lieu ?? '');
+      dialogue.showModal();
+    },
+
+    eventContent: function (arg) {
+      const div = document.createElement('div');
+      const titre = document.createElement('strong');
+      titre.textContent = arg.event.title;
+      const heure = document.createElement('small');
+      heure.textContent = arg.timeText;
+      const desc = document.createElement('small');
+      desc.textContent = arg.event.extendedProps.desc ?? '';
+      const lieu = document.createElement('small');
+      lieu.textContent = arg.event.extendedProps.lieu ?? '';
+      div.append(titre, document.createElement('br'), heure, document.createElement('br'), desc, document.createElement('br'), lieu);
+      return { domNodes: [div] };
+    },
+
+    eventDidMount: function (info) {
+        info.el.style.cursor = 'pointer';
+    }
+  });
+
+  calendrier.render();
+});
