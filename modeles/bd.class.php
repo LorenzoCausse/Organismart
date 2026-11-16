@@ -27,12 +27,12 @@ class Bd{
         return $this->pdo;
     }
 
-    //empecherd de cloner l'objet
+    // Empecher le clonage de l'objet
     private function __clone(){
 
     }
 
-    //empecher de deserialiser l'objet
+    // Empecher de deserialiser l'objet
     public function __wakeup(){
             throw new Exception("Un singleton ne doit pas être deserialisé");
     }
