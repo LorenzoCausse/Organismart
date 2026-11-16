@@ -1,0 +1,29 @@
+// scss/custom.scss
+
+// 1. Fonctions (obligatoire avant les overrides)
+@import "../node_modules/bootstrap/scss/functions";
+
+// 2. Tes overrides de variables
+$primary: #ffbd59;
+$secondary: #ffddaa;
+$danger: #dc3545;
+$success: #198754;
+$gray: #6b6b6b;
+$gray-dark: #576062;
+$gray-light: #545454;
+
+$theme-colors: (
+    "primary": $primary,
+    "secondary": $secondary,
+    "gray": $gray,
+    "gray-dark": $gray-dark,
+    "gray-light": $gray-light,
+    "danger": $danger,
+    "success": $success,
+);
+
+// 3. Tout Bootstrap (inclut variables, maps, mixins, root, etc.)
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 4. Ton propre CSS
+

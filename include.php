@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 //Ajout de l'autoload de composer
 require_once 'vendor/autoload.php';
 
@@ -22,5 +24,9 @@ require_once 'controllers/controller_accueil.class.php';
 require_once 'controllers/controller_calendrier.class.php';
 require_once 'controllers/controller_inscription.class.php';
 require_once 'controllers/controller_connexion.class.php';
+<<<<<<< HEAD
 require_once 'controllers/controller_newsletter.class.php';
+=======
+require_once 'controllers/controller_profil.class.php';
+>>>>>>> 6a14c857d4a6a5a18f9c07d8e68d4aca14b2e270
 ?>
