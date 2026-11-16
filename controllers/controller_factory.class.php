@@ -10,6 +10,9 @@ class ControllerFactory {
             case 'calendrier':
                 $controller = new ControllerCalendrier($twig, $loader);
                 break;
+            case 'profil':
+                $controller = new ControllerProfil($twig, $loader);
+                break;
             case 'inscription':
                 $controller = new ControllerInscription($twig, $loader);
                 break;

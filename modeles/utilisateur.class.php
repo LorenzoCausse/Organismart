@@ -41,4 +41,27 @@ class Utilisateur {
         $pdoStatement->execute(['identifiant' => $identifiant]);
         return $pdoStatement->fetch(PDO::FETCH_ASSOC);
     }
+
+    // Récupérer toutes les informations d'un utilisateur pour son profil
+    public function recupererProfil(string $identifiant) {
+        $pdoStatement = $this->pdo->prepare('SELECT identifiant, email, heureMin, heureMax FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
+        $pdoStatement->execute(['identifiant' => $identifiant]);
+        return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Modification des informations du profil (heureMin, heureMax)
+    // PLUS TARD : ajout changement mot de passe, email
+    public function modifierHoraires(string $identifiant, string $heureMin, string $heureMax): bool {
+        $pdoStatement = $this->pdo->prepare(
+            'UPDATE ORGANISMART_Utilisateur 
+            SET heureMin = :heureMin, heureMax = :heureMax 
+            WHERE identifiant = :identifiant'
+        );
+        return $pdoStatement->execute([
+            'heureMin' => $heureMin,
+            'heureMax' => $heureMax,
+            'identifiant' => $identifiant
+        ]);
+    }
+
 }
