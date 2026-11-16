@@ -23,3 +23,18 @@ $theme-colors: (
 
 // 4. Ton propre CSS
 
+.navbar-brand img {
+    height: auto;
+    width: 8vw;     
+    min-width: 8px;  
+    max-width: 50px; 
+}
+
+.centre {
+  text-align: center;
+}
+
+.accueil_logo {
+    height: auto;
+    width: 50%; 
+}
