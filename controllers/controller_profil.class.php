@@ -8,8 +8,11 @@ class ControllerProfil extends Controller {
 
     public function afficher(): void {
 
+        
         $identifiant = $_SESSION['utilisateur']['identifiant'];
         $utilisateurModel = new Utilisateur($this->getPdo());
+        $infosUtilisateur = $utilisateurModel->recupererProfil($identifiant);
+        $email = $infosUtilisateur['email'];
         $erreurs = [];
         $success = false;
 
@@ -17,17 +20,26 @@ class ControllerProfil extends Controller {
 
         // Si le formulaire a été envoyer 
         if ($post != null) {
+            $email = $post['email'] ?? '';
             $heureMin = $post['heureMin'] ?? '';
             $heureMax = $post['heureMax'] ?? '';
 
+            // Vérification de base pour l'horaire
             if ($heureMin == '' || $heureMax == '') {
                 $erreurs[] = 'Veuillez sélectionner une heure de début et de fin.';
             } elseif ($heureMin >= $heureMax && $heureMax !== '00:00:00') {
                 $erreurs[] = "L'heure de début doit être inférieure à l'heure de fin.";
             }
 
+            // Vérification de base pour l'email
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $erreurs[] = "L'adresse email n'est pas valide.";
+            } elseif ($email !== $infosUtilisateur['email'] && $utilisateurModel->emailExiste($email)) {
+                $erreurs[] = 'Cette adresse email est déjà utilisée.';
+            }
+
             if (empty($erreurs)) {
-                $utilisateurModel->modifierHoraires($identifiant, $heureMin, $heureMax);
+                $utilisateurModel->modifierProfil($identifiant, $email, $heureMin, $heureMax);
                 $success = true;
             }
         }
