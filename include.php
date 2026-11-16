@@ -15,6 +15,8 @@ require_once 'config/twig.php';
 require_once 'modeles/bd.class.php';
 //Ajout du modèle qui gère les requêtes sql pour les utilisateur
 require_once 'modeles/utilisateur.class.php';
+//Ajout du modèle qui gèle le calendrier
+require_once 'modeles/calendrier.class.php'
 
 
 //Ajout des contrôleurs
