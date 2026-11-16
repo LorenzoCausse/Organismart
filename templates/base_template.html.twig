@@ -1,36 +1,46 @@
 <!DOCTYPE html>
-<html lang="{{ config['website']['language'] }}">
+<html lang="{{ constant('WEBSITE_LANGUAGE') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ config['website']['description'] }}{% endif %}">
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="CSS/style.css">
+    <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
+    <link rel="stylesheet" type="text/css" href="CSS/styles.css">
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     {% block css %}{% endblock %}
-    <title>{{ titre_page }} - {{ config['website']['title'] }}</title>
+    <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
 </head>
 <body>
 
     <header>
-        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
             <div class="container-fluid">
-                <a class="navbar-brand fw-bold" href="index.php">{{ config['website']['title'] }}</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-bold text-gray-dark" href="index.php">{{ constant('WEBSITE_TITLE') }}</a>
+                <button class="navbar-toggler bg-gray-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link {% if menu == 'accueil' %}active{% endif %}" href="index.php">Accueil</a>
+                            <a class="text-gray-dark nav-link {% if menu == 'accueil' %}active{% endif %}" href="index.php">Accueil</a>
+                        </li>
+                        {% if session.utilisateur is defined %}
+                        <li class="nav-item">
+                            <a class="nav-link text-gray-dark {% if menu == 'calendrier' %}active{% endif %}" href="index.php?controleur=calendrier&methode=afficher">Calendrier</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if menu == 'calendrier' %}active{% endif %}" href="index.php?controleur=calendrier&methode=afficher">Calendrier</a>
-                        </li>
-                            <a class="nav-link {% if menu == 'inscription' %}active{% endif %}" href="index.php?controleur=inscription&methode=afficher">Inscription</a>
+                            <a class="nav-link text-gray-dark {% if menu == 'profil' %}active{% endif %}" href="index.php?controleur=profil&methode=afficher">Mon profil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if menu == 'connexion' %}active{% endif %}" href="index.php?controleur=connexion&methode=afficher">Connexion</a>
+                            <a class="nav-link text-gray-dark" href="index.php?controleur=connexion&methode=deconnecter">Déconnexion</a>
                         </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link text-gray-dark {% if menu == 'inscription' %}active{% endif %}" href="index.php?controleur=inscription&methode=afficher">Inscription</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-gray-dark {% if menu == 'connexion' %}active{% endif %}" href="index.php?controleur=connexion&methode=afficher">Connexion</a>
+                        </li>
+                        {% endif %}
                         {# Les prochaines pages s'ajoutent ici #}
                     </ul>
                 </div>
@@ -38,8 +48,8 @@
         </nav>
     </header>
 
-    <main class="container">
-        <h1 class="my-4">{{ titre_page }}</h1>
+    <main class="container text-gray">
+        <h1 class="my-4 text-gray-dark">{{ titre_page }}</h1>
 
         {% block content %}{% endblock %}
     </main>
