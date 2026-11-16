@@ -49,15 +49,16 @@ class Utilisateur {
         return $pdoStatement->fetch(PDO::FETCH_ASSOC);
     }
 
-    // Modification des informations du profil (heureMin, heureMax)
-    // PLUS TARD : ajout changement mot de passe, email
-    public function modifierHoraires(string $identifiant, string $heureMin, string $heureMax): bool {
+    // Modification des informations du profil (email, heureMin, heureMax)
+    // PLUS TARD : ajout changement mot de passe
+    public function modifierProfil(string $identifiant, string $email, string $heureMin, string $heureMax): bool {
         $pdoStatement = $this->pdo->prepare(
             'UPDATE ORGANISMART_Utilisateur 
-            SET heureMin = :heureMin, heureMax = :heureMax 
+            SET email = :email, heureMin = :heureMin, heureMax = :heureMax 
             WHERE identifiant = :identifiant'
         );
         return $pdoStatement->execute([
+            'email' => $email,
             'heureMin' => $heureMin,
             'heureMax' => $heureMax,
             'identifiant' => $identifiant
