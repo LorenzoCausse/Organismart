@@ -22,4 +22,5 @@ require_once 'controllers/controller_accueil.class.php';
 require_once 'controllers/controller_calendrier.class.php';
 require_once 'controllers/controller_inscription.class.php';
 require_once 'controllers/controller_connexion.class.php';
+require_once 'controllers/controller_newsletter.class.php';
 ?>

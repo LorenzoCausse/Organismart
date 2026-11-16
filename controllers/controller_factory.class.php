@@ -16,6 +16,9 @@ class ControllerFactory {
             case 'connexion':
                 $controller = new ControllerConnexion($twig, $loader);
                 break;
+            case 'newsletter':
+                $controller = new ControllerNewsletter($twig, $loader);
+                break;
             default:
                 throw new Exception("Le contrôleur $controllerName n'existe pas");
         }
