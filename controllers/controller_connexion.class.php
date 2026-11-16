@@ -8,7 +8,7 @@ class ControllerConnexion extends Controller {
 
     public function afficher(): void {
         $erreurs = [];
-        $success = false;
+
 
         $post = $this->getPost();
 
@@ -28,20 +28,27 @@ class ControllerConnexion extends Controller {
                 // Si identifiant existe et le mot de passe correspond au hash stocké en base de donnée
                 if ($ligne && password_verify($mdp, $ligne['motDePasse'])) {
 
-                    $success = true;
-                    // Redirection plus tard vers notre page d'accueil une fois connecté + session
+                    // Redirection et on défini la session
+                    $_SESSION['utilisateur'] = ['identifiant' => $ligne['identifiant']];
+                    header('Location: index.php');
                 } else {
                     $erreurs[] = 'Identifiant ou mot de passe incorrect.';
                 }
             }
         }
+        
 
         $template = $this->getTwig()->load('login_page.html.twig');
         echo $template->render([
             'menu' => 'connexion',
             'titre_page' => 'Connexion',
             'erreurs' => $erreurs,
-            'success' => $success,
         ]);
+    }
+
+    public function deconnecter(): void {
+        session_destroy();
+        header('Location: index.php');
+        exit;
     }
 }

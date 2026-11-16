@@ -25,4 +25,6 @@ $twig->addExtension(new IntlExtension());
 
 //Variable global permet d'avoir la config dans toute les templates
 // $twig->addGlobal('config', $GLOBALS['config']);
+
+$twig->addGlobal('session', $_SESSION);
 ?>
