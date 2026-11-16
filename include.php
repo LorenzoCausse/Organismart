@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 //Ajout de l'autoload de composer
 require_once 'vendor/autoload.php';
 
