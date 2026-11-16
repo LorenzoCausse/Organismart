@@ -11766,5 +11766,20 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.navbar-brand img {
+  height: auto;
+  width: 8vw;
+  min-width: 8px;
+  max-width: 50px;
+}
+
+.centre {
+  text-align: center;
+}
+
+.accueil_logo {
+  height: auto;
+  width: 50%;
+}
 
 /*# sourceMappingURL=styles.css.map */

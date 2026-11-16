@@ -20,4 +20,7 @@
     define('WEBSITE_DESCRIPTION', $config['website']['description']);
     define('WEBSITE_LANGUAGE', $config['website']['language']);
 
+    define('LOGO', 'images\organismart _LOGO.png');
+    define('LOGO2', 'images\organismart _LOGO2.png');
+
 ?>
