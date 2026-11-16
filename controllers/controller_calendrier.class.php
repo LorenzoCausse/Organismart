@@ -11,17 +11,28 @@ class ControllerCalendrier extends Controller {
         echo $template->render(array(
             'menu' => 'calendrier',
             'titre_page' => 'Votre Calendrier : ',
-            'url_evenements' => 'index.php?controleur=calendrier&methode=evenements_test'
+            'url_evenements' => 'index.php?controleur=calendrier&methode=evenements_test',
+            'heure_debut' => '00:00:00',
+            'heure_fin' => '24:00:00'
         ));
     }
 
     public function evenements_test(): void {
-    $events = [
-        ['title' => 'Réunion', 'start' => '2026-11-12T08:00:00', 'end' => '2026-11-12T09:00:00', 'desc' => 'je décrypte'],
-    ];
-    header('Content-Type: application/json');
-    echo json_encode($events);
-    exit;
+        header('Content-Type: application/json');
+        echo json_encode($this->getEvenements());
+        exit;
+    }
+
+    private function getEvenements(): array {
+        return [
+            [
+                'id' => 1,
+                'title' => 'Réunion',
+                'start' => '2026-11-18T08:00:00',
+                'end' => '2026-11-18T09:00:00',
+                'desc' => 'je décrypte',
+                'lieu' => 'IUT bayonne',
+            ],
+        ];
+    }
 }
-}
-?>

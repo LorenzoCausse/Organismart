@@ -2,49 +2,19 @@
 
 {% block content %}
 
-<div id="calendrier"></div>
+<div id="calendrier"
+     data-url="{{ url_evenements|e('html_attr') }}"
+     data-debut="{{ heure_debut }}"
+     data-fin="{{ heure_fin }}"></div>
+
+<dialog id="detail-evenement">
+  <h2 id="detail-titre"></h2>
+  <p id="detail-horaire"></p>
+  <p id="detail-desc"></p>
+  <p id="detail-lieu"> lieu : </p>
+  <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const calendrier = new FullCalendar.Calendar(
-    document.getElementById('calendrier'), {
-      initialView: 'timeGridWeek',
-      locale: 'fr',
-      firstDay: 1,
-      height: 'auto',
-
-      headerToolbar: {
-        left: 'prev,next',
-        center: 'title',
-        right: 'today'
-      },
-      buttonText: { today: "Aujourd'hui" },
-      
-      slotMinTime: '00:00:00',
-      slotMaxTime: '24:00:00',
-      slotDuration: '00:30:00',
-      slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
-
-      allDaySlot: false,
-      nowIndicator: true,
-      weekends: true, 
-
-      events: '{{ url_evenements|e('js') }}',
-
-      eventContent: function (arg) {
-        const p = arg.event.extendedProps;
-        const div = document.createElement('div');
-        div.innerHTML = `
-          <strong>${arg.event.title}</strong><br>
-          <small>${arg.timeText}</small><br>
-          <small>${p.desc ?? ''}</small>
-        `;
-        return { domNodes: [div] };
-      }
-    }
-  );
-  calendrier.render();
-});
-</script>
+<script src="JS/calendrier.js"></script>
 {% endblock %}
