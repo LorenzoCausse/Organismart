@@ -1,13 +1,14 @@
 {% extends 'base_template.html.twig' %}
 
 {% block content %}
-<h2>Inscription pour nos newsletters</h2>
+<h2>Veuillez selectionner ce que vous acceptez</h2>
 
-<form action="" method="POST">
-    <input type="submit" value="Accepter">
+<form action="index.php?controleur=accueil&methode=afficher">
+    <label for="cookie">accepter les cookies</label>
+    <input type="checkbox" name="cookie"><br><br>
+    <label for="newsletter">s'incrire aux newsletter</label>
+    <input type="checkbox" name="newsletter"><br><br>
+    <input type="submit" value="suivant"><br><br>
 </form>
-<form action="" method="POST">
-    <input type="submit" value="Refuser">
-</form>
-<p>Vos données personnelles seront utilisées selon notre <a href="">politique de confidentialité</a></p>
+<p>Vos données personnelles seront utilisées selon notre <a href="index.php?controleur=politique_confidentialite&methode=afficher">politique de confidentialité</a></p>
 {% endblock %} 

@@ -22,6 +22,9 @@ class ControllerFactory {
             case 'newsletter':
                 $controller = new ControllerNewsletter($twig, $loader);
                 break;
+            case 'politique_confidentialite':
+                $controller = new ControllerPolitiqueConfidentialite($twig, $loader);
+                break;
             default:
                 throw new Exception("Le contrôleur $controllerName n'existe pas");
         }
