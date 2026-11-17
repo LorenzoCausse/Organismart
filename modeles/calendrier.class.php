@@ -42,7 +42,7 @@ class Calendrier {
     /* ******************************* TACHE ******************************* */
 
         // Créer une nouvelle tâche pour un utilisateur
-        public function creerTache(string $identifiant, string $codeTache, string $titre, time $heureDeb, time $heureFin, date $jourDeb, date $jourFin, string $lieu = null, string $description, string $idCalendrierImporte = null) {
+        public function creerTache(string $identifiant, string $codeTache, string $titre, time $heureDeb, time $heureFin, date $jourDeb, date $jourFin, string $lieu, string $description, string $idCalendrierImporte) {
             $pdoStatement = $this->pdo->prepare(
                 'INSERT INTO ORGANISMART_Tache 
                 VALUES (:codeTache, :titre, :heureDeb, :heureFin, :jourDeb, :jourFin, :lieu, :description, :identifiantUtilisateur, :idCalendrierImporte)
