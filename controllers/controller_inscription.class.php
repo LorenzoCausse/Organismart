@@ -69,7 +69,7 @@ class ControllerInscription extends Controller {
         $template = $this->getTwig()->load('signup_page.html.twig');
         echo $template->render([
             'menu' => 'inscription',
-            'titre_page' => 'Inscription',
+            'titre_page' => 'Inscription : ',
             'erreurs' => $erreurs,
             'success' => $success,
         ]);

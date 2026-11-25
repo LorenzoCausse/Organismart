@@ -41,7 +41,7 @@ class ControllerConnexion extends Controller {
         $template = $this->getTwig()->load('login_page.html.twig');
         echo $template->render([
             'menu' => 'connexion',
-            'titre_page' => 'Connexion',
+            'titre_page' => 'Connexion : ',
             'erreurs' => $erreurs,
         ]);
     }

@@ -9,7 +9,7 @@ class ControllerNewsletter extends Controller {
     public function afficher(): void {
         $template = $this->getTwig()->load('newsletter.html.twig');
         echo $template->render(array(
-            'titre_page' => 'Newsletter'
+            'titre_page' => 'Newsletter : '
         ));
     }
 }
