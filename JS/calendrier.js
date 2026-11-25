@@ -1,9 +1,17 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
   const element = document.getElementById('calendrier');
   const dialogue = document.getElementById('detail-evenement');
   const format = { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' };
 
   document.getElementById('detail-fermer').addEventListener('click', () => dialogue.close());
+
+  const config = {
+    urlEvenements: element.dataset.url,
+    heureDebut: element.dataset.debut,
+    heureFin: element.dataset.fin,
+    prefMin: element.dataset.prefMin,
+    prefMax: element.dataset.prefMax,
+  };
 
   const calendrier = new FullCalendar.Calendar(element, {
     initialView: 'timeGridWeek',
@@ -14,19 +22,19 @@ document.addEventListener('DOMContentLoaded', function () {
     buttonText: { today: "Aujourd'hui" },
     eventColor: '#4b4b4b',
 
-    slotMinTime: element.dataset.debut,
-    slotMaxTime: element.dataset.fin,
+    slotMinTime: config.heureDebut,
+    slotMaxTime: config.heureFin,
     slotDuration: '00:30:00',
     slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
     allDaySlot: false,
     nowIndicator: true,
 
-    events: element.dataset.url,
+    events: config.urlEvenements,
 
     businessHours: {
-      daysOfWeek: [0, 1, 2, 3, 4, 5, 6], // tous les jours
-      startTime: '08:00',
-      endTime: '21:00'
+      daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
+      startTime: config.prefMin,
+      endTime: config.prefMax,
     },
 
     eventClick: function (info) {
@@ -50,12 +58,12 @@ document.addEventListener('DOMContentLoaded', function () {
       desc.textContent = arg.event.extendedProps.desc ?? '';
       const lieu = document.createElement('small');
       lieu.textContent = arg.event.extendedProps.lieu ?? '';
-      div.append(titre, document.createElement('br'), heure, document.createElement('br'), desc, document.createElement('br'), "Lieu : ",lieu);
+      div.append(titre, document.createElement('br'), heure, document.createElement('br'), desc, document.createElement('br'), 'Lieu : ', lieu);
       return { domNodes: [div] };
     },
 
     eventDidMount: function (info) {
-        info.el.style.cursor = 'pointer';
+      info.el.style.cursor = 'pointer';
     }
   });
 
