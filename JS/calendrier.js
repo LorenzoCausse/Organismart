@@ -23,6 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     events: element.dataset.url,
 
+    businessHours: {
+      daysOfWeek: [0, 1, 2, 3, 4, 5, 6], // tous les jours
+      startTime: '08:00',
+      endTime: '21:00'
+    },
+
     eventClick: function (info) {
       const e = info.event;
       document.getElementById('detail-titre').textContent = e.title;
