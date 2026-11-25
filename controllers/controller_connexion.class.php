@@ -10,30 +10,28 @@ class ControllerConnexion extends Controller {
         $erreurs = [];
 
 
-        $post = $this->getPost();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $identifiant = $this->lireChamp('identifiant');
+            $mdp = $this->lireChamp('motDePasse');
 
-        // Si le formulaire a bien été envoyé alors :
-        if ($post != null) {
-            $identifiant = $post['identifiant'];
-            $mdp = $post['motDePasse'];
+            $regles = ['identifiant' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100], 'motDePasse' => ['obligatoire' => true, 'type' => 'string']];
+            $donnees = ['identifiant' => $identifiant, 'motDePasse' => $mdp];
 
-            if ($identifiant == '' || $mdp == '') {
-                $erreurs[] = 'Veuillez remplir tous les champs.';
-            }
+            $validator = new Validator($regles);
 
-            if (empty($erreurs)) {
+            if ($validator->valider($donnees)) {
                 $utilisateur = new Utilisateur($this->getPdo());
                 $ligne = $utilisateur->recuperer($identifiant);
 
-                // Si identifiant existe et le mot de passe correspond au hash stocké en base de donnée
                 if ($ligne && password_verify($mdp, $ligne['motDePasse'])) {
-
-                    // Redirection et on défini la session
                     $_SESSION['utilisateur'] = ['identifiant' => $ligne['identifiant']];
                     header('Location: index.php');
-                } else {
-                    $erreurs[] = 'Identifiant ou mot de passe incorrect.';
+                    exit;
                 }
+
+                $erreurs[] = 'Identifiant ou mot de passe incorrect.';
+            } else {
+                $erreurs = $validator->getMessagesErreurs();
             }
         }
         

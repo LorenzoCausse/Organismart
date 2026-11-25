@@ -3,7 +3,6 @@
 {% block content %}
     <div class="container mt-4">
 
-
         {% if erreurs is not empty %}
             <div class="alert alert-danger">
                 <ul class="mb-0">
@@ -17,12 +16,14 @@
         <form method="post" action="">
             <div class="mb-3">
                 <label for="identifiant" class="form-label">Identifiant</label>
-                <input type="text" class="form-control" id="identifiant" name="identifiant" maxlength="100" required>
+                <input type="text" class="form-control" id="identifiant" name="identifiant" maxlength="100" placeholder="Ex. Axel01" title="Saisis l'identifiant choisi lors de ton inscription." required>
             </div>
+
             <div class="mb-3">
                 <label for="motDePasse" class="form-label">Mot de passe</label>
-                <input type="password" class="form-control" id="motDePasse" name="motDePasse" required>
+                <input type="password" class="form-control" id="motDePasse" name="motDePasse" placeholder="Ton mot de passe" title="Saisis le mot de passe choisi lors de ton inscription." required>
             </div>
+
             <button type="submit" class="btn btn-primary">Connexion</button>
         </form>
     </div>

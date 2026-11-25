@@ -75,6 +75,17 @@ class Controller{
         return $this->post;
     }
 
+    public function lireChamp(string $nom): string
+    {
+        $valeur = $this->post[$nom] ?? '';
+
+        if (is_string($valeur)) {
+            return $valeur;
+        }
+
+        return '';
+    }
+
     public function setPost(?array $post): void
     {
         $this->post = $post;

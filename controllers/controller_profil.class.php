@@ -7,55 +7,52 @@ class ControllerProfil extends Controller {
     }
 
     public function afficher(): void {
-
-        
-        $identifiant = $_SESSION['utilisateur']['identifiant'];
-        $utilisateurModel = new Utilisateur($this->getPdo());
-        $infosUtilisateur = $utilisateurModel->recupererProfil($identifiant);
-        $email = $infosUtilisateur['email'];
         $erreurs = [];
         $success = false;
 
-        $post = $this->getPost();
+        $identifiant = $_SESSION['utilisateur']['identifiant'] ?? '';
 
-        // Si le formulaire a été envoyer 
-        if ($post != null) {
-            $email = $post['email'] ?? '';
-            $heureMin = $post['heureMin'] ?? '';
-            $heureMax = $post['heureMax'] ?? '';
-
-            // Vérification de base pour l'horaire
-            if ($heureMin == '' || $heureMax == '') {
-                $erreurs[] = 'Veuillez sélectionner une heure de début et de fin.';
-            } elseif ($heureMin >= $heureMax && $heureMax !== '00:00:00') {
-                $erreurs[] = "L'heure de début doit être inférieure à l'heure de fin.";
-            }
-
-            // Vérification de base pour l'email
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $erreurs[] = "L'adresse email n'est pas valide.";
-            } elseif ($email !== $infosUtilisateur['email'] && $utilisateurModel->emailExiste($email)) {
-                $erreurs[] = 'Cette adresse email est déjà utilisée.';
-            }
-
-            if (empty($erreurs)) {
-                $utilisateurModel->modifierProfil($identifiant, $email, $heureMin, $heureMax);
-                $success = true;
-            }
+        if ($identifiant === '') {
+            header('Location: index.php?controleur=connexion&methode=afficher');
+            exit;
         }
 
-        // On récupère les informations fraîches de l'utilisateur depuis la BDD
-        $infosUtilisateur = $utilisateurModel->recupererProfil($identifiant);
+        $utilisateur = new Utilisateur($this->getPdo());
+        $profil = $utilisateur->recupererProfil($identifiant);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $email = trim($this->lireChamp('email'));
+            $heureMin = $this->lireChamp('heureMin');
+            $heureMax = $this->lireChamp('heureMax');
+
+            $regles = ['email' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100, 'format' => FILTER_VALIDATE_EMAIL], 'heureMin' => ['obligatoire' => true, 'type' => 'heure'], 'heureMax' => ['obligatoire' => true, 'type' => 'heure', 'heure_apres' => 'heureMin']];
+            $donnees = ['email' => $email, 'heureMin' => $heureMin, 'heureMax' => $heureMax];
+
+            $validator = new Validator($regles);
+            $validator->valider($donnees);
+            $erreurs = $validator->getMessagesErreurs();
+
+            if (empty($erreurs)) {
+                if ($email !== $profil['email'] && $utilisateur->emailExiste($email)) {
+                    $erreurs[] = 'Cette adresse email est déjà utilisée.';
+                } else {
+                    $success = $utilisateur->modifierProfil($identifiant, $email, $heureMin, $heureMax);
+                }
+            }
+
+            // Réafficher les valeurs saisies, y compris après une erreur.
+            $profil['email'] = $email;
+            $profil['heureMin'] = $heureMin;
+            $profil['heureMax'] = $heureMax;
+        }
 
         $template = $this->getTwig()->load('profil_page.html.twig');
         echo $template->render([
             'menu' => 'profil',
-            'titre_page' => 'Mon Profil',
-            'utilisateur' => $infosUtilisateur,
+            'titre_page' => 'Mon profil',
+            'utilisateur' => $profil,
             'erreurs' => $erreurs,
-            'success' => $success
+            'success' => $success,
         ]);
     }
 }
-
-?>

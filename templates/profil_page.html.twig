@@ -25,23 +25,23 @@
 
             <div class="mb-3">
                 <label for="email" class="form-label">Adresse email</label>
-                <input type="email" class="form-control" id="email" name="email" value="{{ utilisateur.email }}" required>
+                <input type="email" class="form-control" id="email" name="email" value="{{ utilisateur.email }}" maxlength="100" placeholder="camille@exemple.fr" title="Saisis une adresse email valide." required>
             </div>
 
             <div class="mb-3">
                 <label for="password" class="form-label">Mot de passe</label>
-                <input type="password" class="form-control bg-light" id="password" value="••••••••••••" readonly disabled>
+                <input type="password" class="form-control bg-light" id="password" placeholder="••••••••••••" readonly disabled>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="heureMin" class="form-label">Heure de début</label>
-                    <input type="time" class="form-control" id="heureMin" name="heureMin" value="{{ utilisateur.heureMin }}" required>
+                    <input type="time" class="form-control" id="heureMin" name="heureMin" value="{{ utilisateur.heureMin }}" title="Choisis ton heure de début." required>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <label for="heureMax" class="form-label">Heure de fin</label>
-                    <input type="time" class="form-control" id="heureMax" name="heureMax" value="{{ utilisateur.heureMax }}" required>
+                    <input type="time" class="form-control" id="heureMax" name="heureMax" value="{{ utilisateur.heureMax }}" title="Choisis une heure après le début, ou 00:00 pour la fin de journée." required>
                 </div>
             </div>
 
