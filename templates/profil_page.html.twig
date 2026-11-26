@@ -18,30 +18,34 @@
         {% endif %}
 
         <form method="post" action="">
-            <div class="mb-3">
-                <label for="identifiant" class="form-label">Identifiant</label>
-                <input type="text" class="form-control bg-light" id="identifiant" value="{{ utilisateur.identifiant }}" readonly disabled>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control bg-light" id="identifiant" value="{{ utilisateur.identifiant }}" placeholder="Identifiant" readonly disabled>
+                <label for="identifiant">Identifiant</label>
             </div>
 
-            <div class="mb-3">
-                <label for="email" class="form-label">Adresse email</label>
-                <input type="email" class="form-control" id="email" name="email" value="{{ utilisateur.email }}" maxlength="100" placeholder="camille@exemple.fr" title="Saisis une adresse email valide." required>
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" name="email" value="{{ utilisateur.email }}" maxlength="100" placeholder="Adresse email" title="Saisis une adresse email valide." required>
+                <label for="email">Adresse email</label>
             </div>
 
-            <div class="mb-3">
-                <label for="password" class="form-label">Mot de passe</label>
-                <input type="password" class="form-control bg-light" id="password" placeholder="••••••••••••" readonly disabled>
+            <div class="form-floating mb-3">
+                <input type="password" class="form-control bg-light" id="password" value="••••••••••••" placeholder="Mot de passe" readonly disabled>
+                <label for="password">Mot de passe</label>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label for="heureMin" class="form-label">Heure de début</label>
-                    <input type="time" class="form-control" id="heureMin" name="heureMin" value="{{ utilisateur.heureMin }}" title="Choisis ton heure de début." required>
+                    <div class="form-floating">
+                        <input type="time" class="form-control" id="heureMin" name="heureMin" value="{{ utilisateur.heureMin }}" placeholder="Heure de début" title="Choisis ton heure de début." required>
+                        <label for="heureMin">Heure de début</label>
+                    </div>
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label for="heureMax" class="form-label">Heure de fin</label>
-                    <input type="time" class="form-control" id="heureMax" name="heureMax" value="{{ utilisateur.heureMax }}" title="Choisis une heure après le début, ou 00:00 pour la fin de journée." required>
+                    <div class="form-floating">
+                        <input type="time" class="form-control" id="heureMax" name="heureMax" value="{{ utilisateur.heureMax }}" placeholder="Heure de fin" title="Choisis une heure après le début, ou 00:00 pour la fin de journée." required>
+                        <label for="heureMax">Heure de fin</label>
+                    </div>
                 </div>
             </div>
 

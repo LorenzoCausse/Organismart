@@ -152,7 +152,7 @@ class Validator
                     // Dans le profil, minuit en heure de fin représente la fin de journée.
                     if ($debut !== null && $fin !== null && $fin !== '00:00:00' && $fin <= $debut)
                     {
-                        $this->messagesErreurs[] = "L'heure de fin doit être postérieure à l'heure de début.";
+                        $this->messagesErreurs[] = "L'heure de fin doit être après l'heure de début.";
                         $estValide = false;
                     }
                     break;
