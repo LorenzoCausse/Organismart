@@ -21,6 +21,7 @@ require_once 'modeles/calendrier.class.php';
 
 //Ajout des contrôleurs
 require_once 'controllers/controller.class.php';
+require_once 'controllers/validator.class.php';
 require_once 'controllers/controller_factory.class.php';
 require_once 'controllers/controller_accueil.class.php';
 require_once 'controllers/controller_calendrier.class.php';
