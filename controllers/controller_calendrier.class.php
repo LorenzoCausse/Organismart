@@ -13,7 +13,7 @@ class ControllerCalendrier extends Controller {
         echo $template->render(array(
             'menu' => 'calendrier',
             'titre_page' => 'Votre Calendrier',
-            'url_evenements' => 'index.php?controleur=calendrier&methode=evenements_test',
+            'url_evenements' => 'index.php?controleur=calendrier&methode=evenements',
             'heure_debut' => '00:00:00',
             'heure_fin' => '24:00:00',
             'pref_min' => $preferences['heureMin'],
@@ -28,7 +28,7 @@ class ControllerCalendrier extends Controller {
         $identifiant = is_array($session) ? ($session['identifiant'] ?? null) : $session;
 
         if ($identifiant !== null) {
-            $pdo = $this->getPdo(); // voir plus bas
+            $pdo = $this->getPdo(); 
             $utilisateur = new Utilisateur($pdo);
             $profil = $utilisateur->recupererProfil($identifiant);
 
@@ -49,16 +49,34 @@ class ControllerCalendrier extends Controller {
 
 
 
-    private function getEvenements(): array {
-        return [
-            [
-                'id' => 1,
-                'title' => 'Réunion',
-                'start' => '2026-11-25T08:00:00',
-                'end' => '2026-11-25T10:00:00',
-                'desc' => 'je décrypte',
-                'lieu' => 'IUT bayonne',
-            ],
-        ];
+    public function evenements(): void {
+        header('Content-Type: application/json');
+
+        $session = $_SESSION['utilisateur'] ?? null;
+        $identifiant = is_array($session) ? ($session['identifiant'] ?? null) : $session;
+
+        if ($identifiant === null) {
+            echo json_encode([]);
+            exit;
+        }
+
+        $calendrier = new Calendrier($this->getPdo());
+        $taches = $calendrier->afficherTachesCalendrier($identifiant);
+
+        $evenements = [];
+        foreach ($taches as $t) {
+            $evenements[] = [
+                'id'    => $t['code'],
+                'title' => $t['titre'],
+                'start' => $t['jourDeb'] . 'T' . $t['heureDeb'],
+                'end'   => $t['jourFin'] . 'T' . $t['heureFin'],
+                'desc'  => $t['description'],
+                'lieu'  => $t['lieu'],
+                'estTacheAuto' => (bool) $t['estTacheAuto'],
+            ];
+        }
+
+        echo json_encode($evenements);
+        exit;
     }
 }

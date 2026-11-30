@@ -10,21 +10,20 @@ class Calendrier {
     /* ******************************* CALENDRIER ******************************* */
 
         // Afficher toutes les tâches d'un utilisateur
-        public function afficherTachesCalendrier(string $identifiant) {
+        public function afficherTachesCalendrier(string $identifiant): array {
             $pdoStatement = $this->pdo->prepare(
-                'SELECT titre, description, lieu, heureDeb, heureFin, jourDeb, jourFin
+                'SELECT code, titre, description, lieu, heureDeb, heureFin, jourDeb, jourFin, estTacheAuto
                 FROM ORGANISMART_Tache
                 WHERE identifiantUtilisateur = :identifiant'
             );
-
             $pdoStatement->execute(['identifiant' => $identifiant]);
-            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         }
 
         // Afficher toutes les tâches d'un utilisateur venant d'un calendrier importé
         public function afficherTachesCalendrierImporte(string $identifiant, string $codeCalendrierImporte) {
             $pdoStatement = $this->pdo->prepare(
-                'SELECT titre, description, lieu, heureDeb, heureFin, jourDeb, jourFin
+                'SELECT titre, description, lieu, heureDeb, heureFin, jourDeb, jourFin, estTacheAuto
                 FROM ORGANISMART_Tache
                 WHERE identifiantUtilisateur = :identifiant
                 AND identifiantCalendrierImp = :codeCalendrier
@@ -35,7 +34,7 @@ class Calendrier {
                 'codeCalendrier' => $codeCalendrierImporte    
             ]);
 
-            return $pdoStatement->fetch(PDO::FETCH_ASSOC);
+            return $pdoStatement->fetchAll(PDO::FETCH_ASSOC);
         }
 
 
@@ -45,7 +44,7 @@ class Calendrier {
         public function creerTache(string $identifiant, string $codeTache, string $titre, time $heureDeb, time $heureFin, date $jourDeb, date $jourFin, string $lieu, string $description, string $idCalendrierImporte) {
             $pdoStatement = $this->pdo->prepare(
                 'INSERT INTO ORGANISMART_Tache 
-                VALUES (:codeTache, :titre, :heureDeb, :heureFin, :jourDeb, :jourFin, :lieu, :description, :identifiantUtilisateur, :idCalendrierImporte)
+                VALUES (:codeTache, :titre, :heureDeb, :heureFin, :jourDeb, :jourFin, :lieu, :description, :identifiantUtilisateur, :idCalendrierImporte, :estTacheAuto)
             ');
 
             return $pdoStatement->execute([
@@ -58,7 +57,8 @@ class Calendrier {
                 'lieu' => $lieu,
                 'description' => $description,
                 'identifiantUtilisateur' => $identifiant,
-                'idCalendrierImporte' => $idCalendrierImporte
+                'idCalendrierImporte' => $idCalendrierImporte,
+                'estTacheAuto' => $estTacheAuto
             ]);
         
         }

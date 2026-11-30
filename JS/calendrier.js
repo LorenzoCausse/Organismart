@@ -22,6 +22,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     buttonText: { today: "Aujourd'hui" },
     eventColor: '#4b4b4b',
 
+    eventDataTransform: function (e) {
+        if (e.estTacheAuto) {
+            e.color = '#5a4009';
+        }
+        return e;
+    },
+
     slotMinTime: config.heureDebut,
     slotMaxTime: config.heureFin,
     slotDuration: '00:30:00',
