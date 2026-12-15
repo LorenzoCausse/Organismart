@@ -21,19 +21,21 @@ class ControllerInscription extends Controller {
             $validator = new Validator($regles);
 
             if ($validator->valider($donnees)) {
-                // Vérifier les doublons avant de créer le compte
-                $utilisateur = new Utilisateur($this->getPdo());
+                $utilisateurDao = new UtilisateurDao($this->getPdo());
 
-                if ($utilisateur->identifiantExiste($identifiant)) {
+                // Vérifier les doublons avant de créer le compte
+                if ($utilisateurDao->identifiantExiste($identifiant)) {
                     $erreurs[] = 'Cet identifiant est déjà utilisé.';
                 }
 
-                if ($utilisateur->emailExiste($email)) {
+                if ($utilisateurDao->emailExiste($email)) {
                     $erreurs[] = 'Cette adresse email est déjà utilisée.';
                 }
 
                 if (empty($erreurs)) {
-                    if ($utilisateur->creer($identifiant, $email, $mdp)) {
+                    $utilisateur = new Utilisateur($identifiant, $email, $mdp);
+
+                    if ($utilisateurDao->insert($utilisateur)) {
                         header('Location: index.php');
                         exit;
                     }

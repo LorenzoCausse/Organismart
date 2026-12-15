@@ -9,7 +9,6 @@ class ControllerConnexion extends Controller {
     public function afficher(): void {
         $erreurs = [];
 
-
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $identifiant = $this->lireChamp('identifiant');
             $mdp = $this->lireChamp('motDePasse');
@@ -20,11 +19,11 @@ class ControllerConnexion extends Controller {
             $validator = new Validator($regles);
 
             if ($validator->valider($donnees)) {
-                $utilisateur = new Utilisateur($this->getPdo());
-                $ligne = $utilisateur->recuperer($identifiant);
+                $utilisateurDao = new UtilisateurDao($this->getPdo());
+                $utilisateur = $utilisateurDao->find($identifiant);
 
-                if ($ligne && password_verify($mdp, $ligne['motDePasse'])) {
-                    $_SESSION['utilisateur'] = ['identifiant' => $ligne['identifiant']];
+                if ($utilisateur && password_verify($mdp, $utilisateur->getMotDePasse())) {
+                    $_SESSION['utilisateur'] = ['identifiant' => $utilisateur->getIdentifiant()];
                     header('Location: index.php');
                     exit;
                 }
@@ -34,7 +33,6 @@ class ControllerConnexion extends Controller {
                 $erreurs = $validator->getMessagesErreurs();
             }
         }
-        
 
         $template = $this->getTwig()->load('login_page.html.twig');
         echo $template->render([

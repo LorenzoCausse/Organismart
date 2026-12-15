@@ -11,12 +11,13 @@ require_once 'config/constantes.php';
 //Ajout du code pour initialiser twig
 require_once 'config/twig.php';
 
-//Ajout du modèle qui gère la connexion mysql
 require_once 'modeles/bd.class.php';
-//Ajout du modèle qui gère les requêtes sql pour les utilisateur
+
+//Ajout des modèles (entités) et de leurs DAO
 require_once 'modeles/utilisateur.class.php';
-//Ajout du modèle qui gèle le calendrier
-require_once 'modeles/calendrier.class.php';
+require_once 'modeles/utilisateur.dao.php';
+require_once 'modeles/tache.class.php';
+require_once 'modeles/tache.dao.php';
 
 
 //Ajout des contrôleurs

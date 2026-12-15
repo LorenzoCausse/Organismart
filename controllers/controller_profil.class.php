@@ -17,8 +17,13 @@ class ControllerProfil extends Controller {
             exit;
         }
 
-        $utilisateur = new Utilisateur($this->getPdo());
-        $profil = $utilisateur->recupererProfil($identifiant);
+        $utilisateurDao = new UtilisateurDao($this->getPdo());
+        $utilisateur = $utilisateurDao->find($identifiant);
+
+        if ($utilisateur === null) {
+            header('Location: index.php?controleur=connexion&methode=afficher');
+            exit;
+        }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($this->lireChamp('email'));
@@ -33,24 +38,28 @@ class ControllerProfil extends Controller {
             $erreurs = $validator->getMessagesErreurs();
 
             if (empty($erreurs)) {
-                if ($email !== $profil['email'] && $utilisateur->emailExiste($email)) {
+                if ($email !== $utilisateur->getEmail() && $utilisateurDao->emailExiste($email)) {
                     $erreurs[] = 'Cette adresse email est déjà utilisée.';
                 } else {
-                    $success = $utilisateur->modifierProfil($identifiant, $email, $heureMin, $heureMax);
+                    // On met à jour l'objet puis on l'enregistre
+                    $utilisateur->setEmail($email);
+                    $utilisateur->setHeureMin($heureMin);
+                    $utilisateur->setHeureMax($heureMax);
+                    $success = $utilisateurDao->updateProfil($utilisateur);
                 }
             }
 
             // Réafficher les valeurs saisies, y compris après une erreur.
-            $profil['email'] = $email;
-            $profil['heureMin'] = $heureMin;
-            $profil['heureMax'] = $heureMax;
+            $utilisateur->setEmail($email);
+            $utilisateur->setHeureMin($heureMin);
+            $utilisateur->setHeureMax($heureMax);
         }
 
         $template = $this->getTwig()->load('profil_page.html.twig');
         echo $template->render([
             'menu' => 'profil',
             'titre_page' => 'Mon profil',
-            'utilisateur' => $profil,
+            'utilisateur' => $utilisateur,
             'erreurs' => $erreurs,
             'success' => $success,
         ]);

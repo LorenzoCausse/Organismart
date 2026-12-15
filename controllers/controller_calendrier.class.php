@@ -28,26 +28,17 @@ class ControllerCalendrier extends Controller {
         $identifiant = is_array($session) ? ($session['identifiant'] ?? null) : $session;
 
         if ($identifiant !== null) {
-            $pdo = $this->getPdo(); 
-            $utilisateur = new Utilisateur($pdo);
-            $profil = $utilisateur->recupererProfil($identifiant);
+            $utilisateurDao = new UtilisateurDao($this->getPdo());
+            $utilisateur = $utilisateurDao->find($identifiant);
 
-            if ($profil) {
-                $preferences['heureMin'] = $profil['heureMin'];
-                $preferences['heureMax'] = $profil['heureMax'];
+            if ($utilisateur) {
+                $preferences['heureMin'] = $utilisateur->getHeureMin();
+                $preferences['heureMax'] = $utilisateur->getHeureMax();
             }
         }
 
         return $preferences;
     }
-
-    public function evenements_test(): void {
-        header('Content-Type: application/json');
-        echo json_encode($this->getEvenements());
-        exit;
-    }
-
-
 
     public function evenements(): void {
         header('Content-Type: application/json');
@@ -60,19 +51,19 @@ class ControllerCalendrier extends Controller {
             exit;
         }
 
-        $calendrier = new Calendrier($this->getPdo());
-        $taches = $calendrier->afficherTachesCalendrier($identifiant);
+        $tacheDao = new TacheDao($this->getPdo());
+        $taches = $tacheDao->findAll($identifiant);
 
         $evenements = [];
         foreach ($taches as $t) {
             $evenements[] = [
-                'id'    => $t['code'],
-                'title' => $t['titre'],
-                'start' => $t['jourDeb'] . 'T' . $t['heureDeb'],
-                'end'   => $t['jourFin'] . 'T' . $t['heureFin'],
-                'desc'  => $t['description'],
-                'lieu'  => $t['lieu'],
-                'estTacheAuto' => (bool) $t['estTacheAuto'],
+                'id'    => $t->getCode(),
+                'title' => $t->getTitre(),
+                'start' => $t->getJourDeb() . 'T' . $t->getHeureDeb(),
+                'end'   => $t->getJourFin() . 'T' . $t->getHeureFin(),
+                'desc'  => $t->getDescription(),
+                'lieu'  => $t->getLieu(),
+                'estTacheAuto' => $t->getEstTacheAuto(),
             ];
         }
 
