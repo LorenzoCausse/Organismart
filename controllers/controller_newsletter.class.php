@@ -7,14 +7,13 @@ class ControllerNewsletter extends Controller {
     }
 
     public function afficher(): void {
-
-        $post = $this->getPost();
-        //si on appuie sur suivant alors
-        header('Location: index.php');
-
         $template = $this->getTwig()->load('newsletter.html.twig');
         echo $template->render(array(
             'titre_page' => 'Newsletter et Cookie'
         ));
+    }
+
+    public function redirection():void{
+        header('Location: index.php');
     }
 }
