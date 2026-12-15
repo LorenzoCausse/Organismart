@@ -8,61 +8,42 @@ class ControllerInscription extends Controller {
 
     public function afficher(): void {
         $erreurs = [];
-        $success = false;
 
-        $post = $this->getPost();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $identifiant = trim($this->lireChamp('identifiant'));
+            $email = trim($this->lireChamp('email'));
+            $mdp = $this->lireChamp('motDePasse');
+            $confirmation = $this->lireChamp('confirmation');
 
-        // Si le formulaire a bien été envoyé alors :
-        if ($post != null) {
-            $identifiant = trim($post['identifiant']);
-            $email = trim($post['email']);
-            $mdp = $post['motDePasse'];
-            $confirmation = $post['confirmation'];
+            $regles = ['identifiant' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100], 'email' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100, 'format' => FILTER_VALIDATE_EMAIL], 'motDePasse' => ['obligatoire' => true, 'type' => 'string', 'longueur_min' => 12, 'format' => '/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+$/s'], 'confirmation' => ['obligatoire' => true, 'type' => 'string', 'identique_a' => 'motDePasse']];
+            $donnees = ['identifiant' => $identifiant, 'email' => $email, 'motDePasse' => $mdp, 'confirmation' => $confirmation];
 
-            // Vérifications
-            if ($identifiant == '') {
-                $erreurs[] = "L'identifiant est obligatoire.";
-            }
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $erreurs[] = "L'adresse email n'est pas valide.";
-            }
-            if (strlen($mdp) < 12) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 12 caractères.';
-            }
-            if (!preg_match('/[A-Z]/', $mdp)) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 1 lettre majuscule.';
-            }
-            if (!preg_match('/[a-z]/', $mdp)) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 1 lettre minuscule.';
-            }
-            if (!preg_match('/[0-9]/', $mdp)) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 1 chiffre.';
-            }
-            if (!preg_match('/[^A-Za-z0-9]/', $mdp)) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 1 caractère spécial.';
-            }
-            if ($mdp != $confirmation) {
-                $erreurs[] = 'Les mots de passe ne correspondent pas.';
-            }
+            $validator = new Validator($regles);
 
-            // Vérifications en base, seulement si le reste est correct
-            if (empty($erreurs)) {
-                $utilisateur = new Utilisateur($this->getPdo());
+            if ($validator->valider($donnees)) {
+                $utilisateurDao = new UtilisateurDao($this->getPdo());
 
-                if ($utilisateur->identifiantExiste($identifiant)) {
+                // Vérifier les doublons avant de créer le compte
+                if ($utilisateurDao->identifiantExiste($identifiant)) {
                     $erreurs[] = 'Cet identifiant est déjà utilisé.';
                 }
-                if ($utilisateur->emailExiste($email)) {
+
+                if ($utilisateurDao->emailExiste($email)) {
                     $erreurs[] = 'Cette adresse email est déjà utilisée.';
                 }
-            }
 
-            // Tout est bon : on enregistre
-            if (empty($erreurs)) {
-                $utilisateur->creer($identifiant, $email, $mdp);
-                $success = true;
-                $identifiant = '';
-                $email = '';
+                if (empty($erreurs)) {
+                    $utilisateur = new Utilisateur($identifiant, $email, $mdp);
+
+                    if ($utilisateurDao->insert($utilisateur)) {
+                        header('Location: index.php');
+                        exit;
+                    }
+
+                    $erreurs[] = "L'inscription n'a pas pu être enregistrée.";
+                }
+            } else {
+                $erreurs = $validator->getMessagesErreurs();
             }
         }
 
@@ -71,7 +52,6 @@ class ControllerInscription extends Controller {
             'menu' => 'inscription',
             'titre_page' => 'Inscription',
             'erreurs' => $erreurs,
-            'success' => $success,
         ]);
     }
 }

@@ -1,68 +1,44 @@
 <?php
 
 class Utilisateur {
-    private PDO $pdo;
+    private ?string $identifiant;
+    private ?string $email;
+    private ?string $motDePasse;
+    private ?string $dateCreation;
+    private ?string $heureMin;
+    private ?string $heureMax;
 
-    public function __construct(PDO $pdo) {
-        $this->pdo = $pdo;
+    public function __construct(
+        ?string $identifiant = null,
+        ?string $email = null,
+        ?string $motDePasse = null,
+        ?string $dateCreation = null,
+        ?string $heureMin = null,
+        ?string $heureMax = null
+    ) {
+        $this->identifiant = $identifiant;
+        $this->email = $email;
+        $this->motDePasse = $motDePasse;
+        $this->dateCreation = $dateCreation;
+        $this->heureMin = $heureMin;
+        $this->heureMax = $heureMax;
     }
 
-    // Vérifier si un identifiant existe dans la base de donnée
-    public function identifiantExiste(string $identifiant): bool {
-        $pdoStatement = $this->pdo->prepare('SELECT COUNT(*) FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
-        $pdoStatement->execute(['identifiant' => $identifiant]);
-        return $pdoStatement->fetchColumn() > 0;
-    }
+    public function getIdentifiant(): ?string { return $this->identifiant; }
+    public function setIdentifiant(?string $identifiant): void { $this->identifiant = $identifiant; }
 
-    // Vérifier si un email existe dans la base de donnée
-    public function emailExiste(string $email): bool {
-        $pdoStatement = $this->pdo->prepare('SELECT COUNT(*) FROM ORGANISMART_Utilisateur WHERE email = :email');
-        $pdoStatement->execute(['email' => $email]);
-        return $pdoStatement->fetchColumn() > 0;
-    }
+    public function getEmail(): ?string { return $this->email; }
+    public function setEmail(?string $email): void { $this->email = $email; }
 
-    // Ajoute l'utilisateur dans la base de donnée
-    public function creer(string $identifiant, string $email, string $motDePasse): bool {
-        $pdoStatement = $this->pdo->prepare(
-            'INSERT INTO ORGANISMART_Utilisateur (identifiant, email, motDePasse, dateCreation)
-             VALUES (:identifiant, :email, :mdp, CURDATE())'
-        );
-        return $pdoStatement->execute([
-            'identifiant' => $identifiant,
-            'email' => $email,
-            // On hash le mot de passe à l'aide de bcrypt comme Chbeir l'a conseillé
-            'mdp' => password_hash($motDePasse, PASSWORD_BCRYPT),
-        ]);
-    }
+    public function getMotDePasse(): ?string { return $this->motDePasse; }
+    public function setMotDePasse(?string $motDePasse): void { $this->motDePasse = $motDePasse; }
 
-    // Récupérer la combinaison identifiant et mot de passe à partir d'un identifiant
-    public function recuperer(string $identifiant) {
-        $pdoStatement = $this->pdo->prepare('SELECT identifiant, motDePasse FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
-        $pdoStatement->execute(['identifiant' => $identifiant]);
-        return $pdoStatement->fetch(PDO::FETCH_ASSOC);
-    }
+    public function getDateCreation(): ?string { return $this->dateCreation; }
+    public function setDateCreation(?string $dateCreation): void { $this->dateCreation = $dateCreation; }
 
-    // Récupérer toutes les informations d'un utilisateur pour son profil
-    public function recupererProfil(string $identifiant) {
-        $pdoStatement = $this->pdo->prepare('SELECT identifiant, email, heureMin, heureMax FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
-        $pdoStatement->execute(['identifiant' => $identifiant]);
-        return $pdoStatement->fetch(PDO::FETCH_ASSOC);
-    }
+    public function getHeureMin(): ?string { return $this->heureMin; }
+    public function setHeureMin(?string $heureMin): void { $this->heureMin = $heureMin; }
 
-    // Modification des informations du profil (email, heureMin, heureMax)
-    // PLUS TARD : ajout changement mot de passe
-    public function modifierProfil(string $identifiant, string $email, string $heureMin, string $heureMax): bool {
-        $pdoStatement = $this->pdo->prepare(
-            'UPDATE ORGANISMART_Utilisateur 
-            SET email = :email, heureMin = :heureMin, heureMax = :heureMax 
-            WHERE identifiant = :identifiant'
-        );
-        return $pdoStatement->execute([
-            'email' => $email,
-            'heureMin' => $heureMin,
-            'heureMax' => $heureMax,
-            'identifiant' => $identifiant
-        ]);
-    }
-
+    public function getHeureMax(): ?string { return $this->heureMax; }
+    public function setHeureMax(?string $heureMax): void { $this->heureMax = $heureMax; }
 }

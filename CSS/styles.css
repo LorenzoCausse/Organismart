@@ -11766,5 +11766,20 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.navbar-brand img {
+  height: auto;
+  width: 8vw;
+  min-width: 8px;
+  max-width: 50px;
+}
+
+.accueil_logo {
+  height: auto;
+  width: 50%;
+}
+
+.fc .fc-non-business {
+  background: rgba(0, 0, 0, 0.055);
+}
 
 /*# sourceMappingURL=styles.css.map */

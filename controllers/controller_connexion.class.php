@@ -9,34 +9,30 @@ class ControllerConnexion extends Controller {
     public function afficher(): void {
         $erreurs = [];
 
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $identifiant = $this->lireChamp('identifiant');
+            $mdp = $this->lireChamp('motDePasse');
 
-        $post = $this->getPost();
+            $regles = ['identifiant' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100], 'motDePasse' => ['obligatoire' => true, 'type' => 'string']];
+            $donnees = ['identifiant' => $identifiant, 'motDePasse' => $mdp];
 
-        // Si le formulaire a bien été envoyé alors :
-        if ($post != null) {
-            $identifiant = $post['identifiant'];
-            $mdp = $post['motDePasse'];
+            $validator = new Validator($regles);
 
-            if ($identifiant == '' || $mdp == '') {
-                $erreurs[] = 'Veuillez remplir tous les champs.';
-            }
+            if ($validator->valider($donnees)) {
+                $utilisateurDao = new UtilisateurDao($this->getPdo());
+                $utilisateur = $utilisateurDao->find($identifiant);
 
-            if (empty($erreurs)) {
-                $utilisateur = new Utilisateur($this->getPdo());
-                $ligne = $utilisateur->recuperer($identifiant);
-
-                // Si identifiant existe et le mot de passe correspond au hash stocké en base de donnée
-                if ($ligne && password_verify($mdp, $ligne['motDePasse'])) {
-
-                    // Redirection et on défini la session
-                    $_SESSION['utilisateur'] = ['identifiant' => $ligne['identifiant']];
+                if ($utilisateur && password_verify($mdp, $utilisateur->getMotDePasse())) {
+                    $_SESSION['utilisateur'] = ['identifiant' => $utilisateur->getIdentifiant()];
                     header('Location: index.php');
-                } else {
-                    $erreurs[] = 'Identifiant ou mot de passe incorrect.';
+                    exit;
                 }
+
+                $erreurs[] = 'Identifiant ou mot de passe incorrect.';
+            } else {
+                $erreurs = $validator->getMessagesErreurs();
             }
         }
-        
 
         $template = $this->getTwig()->load('login_page.html.twig');
         echo $template->render([
