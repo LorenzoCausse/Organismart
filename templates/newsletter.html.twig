@@ -4,13 +4,13 @@
 <section class="d-flex flex-column">
 <h2>Veuillez selectionner ce que vous acceptez</h2>
 
-<form class="mt-4" action="index.php?controleur=accueil&methode=afficher">
+<form class="mt-4" action="index.php?controller=accueil&methode=afficher">
     <input class="form-check-input" type="checkbox" name="cookie">
     <label for="cookie">Accepter les cookies</label><br><br>
     <input class="form-check-input" type="checkbox" name="newsletter">
     <label for="newsletter">S'incrire aux newsletter</label><br><br>
     <input class="btn btn-primary" type="submit" value="suivant"><br><br>
 </form>
-<p>Vos données personnelles seront utilisées selon notre <a href="index.php?controleur=politique_confidentialite&methode=afficher">politique de confidentialité</a></p>
+<p>Vos données personnelles seront utilisées selon notre <a href="index.php?controller=accueil&methode=politiqueConfidentialite">politique de confidentialité</a></p>
 </section>
-{% endblock %} 
+{% endblock %}
