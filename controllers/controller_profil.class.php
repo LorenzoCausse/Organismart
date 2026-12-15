@@ -13,7 +13,7 @@ class ControllerProfil extends Controller {
         $identifiant = $_SESSION['utilisateur']['identifiant'] ?? '';
 
         if ($identifiant === '') {
-            header('Location: index.php?controleur=connexion&methode=afficher');
+            header('Location: index.php?controller=connexion&methode=afficher');
             exit;
         }
 
@@ -21,7 +21,7 @@ class ControllerProfil extends Controller {
         $utilisateur = $utilisateurDao->find($identifiant);
 
         if ($utilisateur === null) {
-            header('Location: index.php?controleur=connexion&methode=afficher');
+            header('Location: index.php?controller=connexion&methode=afficher');
             exit;
         }
 
