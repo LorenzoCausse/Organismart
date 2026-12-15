@@ -17,6 +17,9 @@
                     <img src="{{ constant('LOGO') }}">
                     {{ constant('WEBSITE_TITLE') }}
                 </a>
+                {% if session.utilisateur is defined %}
+                <a class="nav-link text-gray-dark">Notification</a>
+                {% endif %}
                 <button class="navbar-toggler bg-gray-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
