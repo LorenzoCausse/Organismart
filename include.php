@@ -30,4 +30,5 @@ require_once 'controllers/controller_inscription.class.php';
 require_once 'controllers/controller_connexion.class.php';
 require_once 'controllers/controller_newsletter.class.php';
 require_once 'controllers/controller_profil.class.php';
+require_once 'controllers/controller_politique_confidentialite.class.php';
 ?>

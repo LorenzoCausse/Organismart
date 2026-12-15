@@ -36,7 +36,7 @@ class ControllerInscription extends Controller {
                     $utilisateur = new Utilisateur($identifiant, $email, $mdp);
 
                     if ($utilisateurDao->insert($utilisateur)) {
-                        header('Location: index.php');
+                        header('Location: index.php?controleur=newsletter&methode=afficher');
                         exit;
                     }
 
