@@ -37,6 +37,35 @@ class ControllerTache extends Controller {
             'pref_min' => $preferences['heureMin'],
             'pref_max' => $preferences['heureMax'],
         ]);
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $titre = $this->lireChamp('titre');
+            $debut = $this->lireChamp('debut');
+            $fin = $this->lireChamp('fin');
+            $lieu = $this->lireChamp('lieu');
+            $desc = $this->lireChamp('desc');
+            $dtdeb = DateTime::createFromFormat('Y-m-d\TH:i', $debut);
+            if ($dtdeb === false) {
+                echo "Date invalide";
+            } 
+            else {
+                $datedeb  = $dtdeb->format('Y-m-d');
+                $heuredeb = $dtdeb->format('H:i');
+            }
+            $dtfin = DateTime::createFromFormat('Y-m-d\TH:i', $fin);
+            if ($dtfin === false) {
+                echo "Date invalide";
+            } 
+            else {
+                $datefin  = $dtfin->format('Y-m-d');
+                $heurefin = $dtfin->format('H:i');
+            }
+            if ($datefin<$datedeb && $heurefin<=$heuredeb) {
+                $maTache=new Tache(null,$titre,$desc,$lieu,$heuredeb,$heurefin,$datedeb,$datefin);
+                $maBase=new TacheDao();
+                $maBase.insert($maTache);
+            }
+        }
     }
 
     // Les tâches de l'utilisateur en JSON pour FullCalendar

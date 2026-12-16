@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     locale: 'fr',
     firstDay: 1,
     height: 'auto',
-    customButtons: {myCustomButton: {text: '+',click: function () {ajoutTache.showModal();}}},
+    customButtons: {myCustomButton: {text: 'Placer tache',click: function () {ajoutTache.showModal();}}},
     headerToolbar: { left: 'prev,next', center: 'title', right: 'myCustomButton today' },
     buttonText: { today: "Aujourd'hui"},
     eventColor: '#4b4b4b',
