@@ -2,21 +2,27 @@
 
 {% block content %}
 
-<div id="calendrier"
-     data-url="{{ url_evenements|e('html_attr') }}"
-     data-debut="{{ heure_debut }}"
-     data-fin="{{ heure_fin }}"
-     data-pref-min="{{ pref_min }}"
-     data-pref-max="{{ pref_max }}"></div>
+  <div
+    id="calendrier"
+    data-url="{{ url_evenements|e('html_attr') }}"
+    data-debut="{{ heure_debut }}"
+    data-fin="{{ heure_fin }}"
+    data-pref-min="{{ pref_min }}"
+    data-pref-max="{{ pref_max }}"
+  ></div>
 
-<dialog id="detail-evenement">
-  <h2 id="detail-titre" class="h4 mb-3"></h2>
-  <p id="detail-horaire" class="text-muted mb-2"></p>
-  <p id="detail-desc" class="mb-2"></p>
-  <p id="detail-lieu" class="fw-bold mb-4"></p>
-  <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
-</dialog>
+  <dialog id="detail-evenement">
+    <h2 id="detail-titre" class="h4 mb-3"></h2>
+    <p id="detail-horaire" class="text-muted mb-2"></p>
+    <p id="detail-desc" class="mb-2"></p>
+    <p id="detail-lieu" class="fw-bold mb-4"></p>
+    <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
+  </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
-<script src="JS/calendrier.js"></script>
+
+{% endblock %}
+
+{% block script %}
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+  <script src="JS/calendrier.js"></script>
 {% endblock %}
