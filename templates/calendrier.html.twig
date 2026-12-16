@@ -17,6 +17,19 @@
   <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
 </dialog>
 
+<dialog id="ajoutTache">
+    <form id="formTache">
+        <h2>Ajouter une tâche</h2>
+        <label>Titre <input type="text" name="titre" required></label><br><br>
+        <label>Début <input type="datetime-local" name="debut" required></label><br><br>
+        <label>Fin <input type="datetime-local" name="fin" required></label><br><br>
+        <label>Lieu <input type="text" name="lieu"></label><br><br>
+        <label>Description <input type="text" name="desc"></label><br><br>
+        <button type="submit">Ajouter</button>
+        <button type="button" id="fermerAjout">Annuler</button>
+    </form>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 <script src="JS/calendrier.js"></script>
 {% endblock %}
