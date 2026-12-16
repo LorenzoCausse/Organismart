@@ -1,0 +1,195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Organismart: Champs de donnée - Fonctions</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="organismart _LOGO2.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">Organismart<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Application web de plannification des tâches pour les étudiants</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',false);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">&#160;</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index__">_</a></div>
+
+
+<h3 class="doxsection"><a id="index__5F" name="index__5F"></a>- _ -</h3><ul>
+<li>__construct()&#160;:&#160;<a class="el" href="class_calendrier.html#a51854f866c0f69793ed438fb3d9cfde1">Calendrier</a>, <a class="el" href="class_controller.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">Controller</a>, <a class="el" href="class_controller_accueil.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerAccueil</a>, <a class="el" href="class_controller_calendrier.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerCalendrier</a>, <a class="el" href="class_controller_connexion.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerConnexion</a>, <a class="el" href="class_controller_inscription.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerInscription</a>, <a class="el" href="class_controller_newsletter.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerNewsletter</a>, <a class="el" href="class_controller_profil.html#aac1b432a1dde9fc9cd6a6c7a699e4d39">ControllerProfil</a>, <a class="el" href="class_utilisateur.html#a51854f866c0f69793ed438fb3d9cfde1">Utilisateur</a>, <a class="el" href="class_validator.html#af034afe6a056bdbe51832ba8e04efebd">Validator</a></li>
+<li>__wakeup()&#160;:&#160;<a class="el" href="class_bd.html#a19dd44fe063cfd1cbafe97452e57666c">Bd</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>afficher()&#160;:&#160;<a class="el" href="class_controller_accueil.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerAccueil</a>, <a class="el" href="class_controller_calendrier.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerCalendrier</a>, <a class="el" href="class_controller_connexion.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerConnexion</a>, <a class="el" href="class_controller_inscription.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerInscription</a>, <a class="el" href="class_controller_newsletter.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerNewsletter</a>, <a class="el" href="class_controller_profil.html#a78427cce4ef24caf78ccd7a8556c1d26">ControllerProfil</a></li>
+<li>afficherTache()&#160;:&#160;<a class="el" href="class_calendrier.html#a309b2c7de57d1f4aea0e9d2586899f3e">Calendrier</a></li>
+<li>afficherTachesCalendrier()&#160;:&#160;<a class="el" href="class_calendrier.html#af83bef3bb0a200842ac8b4495ba91d73">Calendrier</a></li>
+<li>afficherTachesCalendrierImporte()&#160;:&#160;<a class="el" href="class_calendrier.html#a15cbdedbcff8cba93992428be017345e">Calendrier</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>call()&#160;:&#160;<a class="el" href="class_controller.html#a759930e0a9f23708b6092a51ff0dfc12">Controller</a></li>
+<li>creer()&#160;:&#160;<a class="el" href="class_utilisateur.html#aa6e0d1ad984517fca3907516801e6feb">Utilisateur</a></li>
+<li>creerTache()&#160;:&#160;<a class="el" href="class_calendrier.html#a3766ff66437402cdc9b2ac14873a4d2e">Calendrier</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>deconnecter()&#160;:&#160;<a class="el" href="class_controller_connexion.html#a4d9cc75d1fa3fa8dc3739f4489183489">ControllerConnexion</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>emailExiste()&#160;:&#160;<a class="el" href="class_utilisateur.html#a313507157344513cc176bd6ad00b2711">Utilisateur</a></li>
+<li>estSuperieureHeureFinHeureDebut()&#160;:&#160;<a class="el" href="class_calendrier.html#ad4f803fe6eac1c8a82748f117eff0d95">Calendrier</a></li>
+<li>estSuperieurJourFinJourDebut()&#160;:&#160;<a class="el" href="class_calendrier.html#adc023a18bb5f3301d4395f05b4c81ce2">Calendrier</a></li>
+<li>evenements_test()&#160;:&#160;<a class="el" href="class_controller_calendrier.html#ab1c26aa8808bd4c4f335ad40b88c491b">ControllerCalendrier</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>getConnexion()&#160;:&#160;<a class="el" href="class_bd.html#ab77517a7005e51318adb48c4986189aa">Bd</a></li>
+<li>getController()&#160;:&#160;<a class="el" href="class_controller_factory.html#a9642c736d70ee327a061f0ba88de5b60">ControllerFactory</a></li>
+<li>getGet()&#160;:&#160;<a class="el" href="class_controller.html#a24ae158b3c668bc9787c1639d9b72b04">Controller</a></li>
+<li>getInstance()&#160;:&#160;<a class="el" href="class_bd.html#ac93fbec81f07e5d15f80db907e63dc10">Bd</a></li>
+<li>getLoader()&#160;:&#160;<a class="el" href="class_controller.html#a461527c1de39a5520c52951b8f03d99f">Controller</a></li>
+<li>getMessagesErreurs()&#160;:&#160;<a class="el" href="class_validator.html#a9c1d2a8030a7b89e1951991bd342cf07">Validator</a></li>
+<li>getPdo()&#160;:&#160;<a class="el" href="class_controller.html#a6e7560ad95a7986be67f7528c80e7f1a">Controller</a></li>
+<li>getPost()&#160;:&#160;<a class="el" href="class_controller.html#a98a379202787240af75dbb2f346d21bc">Controller</a></li>
+<li>getTwig()&#160;:&#160;<a class="el" href="class_controller.html#a203a8d14d122ff10e474df98bb08ec88">Controller</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>identifiantExiste()&#160;:&#160;<a class="el" href="class_utilisateur.html#ab259f0a3ff56f7eb2d56facf1e5605cf">Utilisateur</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>lireChamp()&#160;:&#160;<a class="el" href="class_controller.html#a370c55730fd3fa43d925e43b21c6abb5">Controller</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>modifierProfil()&#160;:&#160;<a class="el" href="class_utilisateur.html#a708364d8c79ffc0a157c34ecaf3a6be0">Utilisateur</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>recuperer()&#160;:&#160;<a class="el" href="class_utilisateur.html#a4ad3fe32c1a7c69e2b99502acd2f95d2">Utilisateur</a></li>
+<li>recupererProfil()&#160;:&#160;<a class="el" href="class_utilisateur.html#a5758d18f2a075da9b4e6c5f106859ce8">Utilisateur</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>setGet()&#160;:&#160;<a class="el" href="class_controller.html#a9bf6188b33e0854ffcaa25af3d253ebc">Controller</a></li>
+<li>setLoader()&#160;:&#160;<a class="el" href="class_controller.html#a10494ca974c2daf76db36de4e404cd45">Controller</a></li>
+<li>setPdo()&#160;:&#160;<a class="el" href="class_controller.html#aba4c54698c520d0e4a7cabcd4905b7a2">Controller</a></li>
+<li>setPost()&#160;:&#160;<a class="el" href="class_controller.html#a06aa127ce0f51b87c67ce99e8b90387b">Controller</a></li>
+<li>setTwig()&#160;:&#160;<a class="el" href="class_controller.html#a54b314dcf8baf691b5bbc90ab2b3b54f">Controller</a></li>
+<li>supprimerTache()&#160;:&#160;<a class="el" href="class_calendrier.html#adbd95154e44e58e618addb5878040a69">Calendrier</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_v" name="index_v"></a>- v -</h3><ul>
+<li>valider()&#160;:&#160;<a class="el" href="class_validator.html#ac5d70af97c43dfa7fa5671f9c368c3ee">Validator</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

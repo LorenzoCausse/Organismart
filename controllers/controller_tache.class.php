@@ -1,32 +1,22 @@
 <?php
 
-class ControllerCalendrier extends Controller {
+class ControllerTache extends Controller {
 
     public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader) {
         parent::__construct($twig, $loader);
     }
 
-    public function afficher(): void {
-        $preferences = $this->getPreferences();
-
-        $template = $this->getTwig()->load('calendrier.html.twig');
-        echo $template->render(array(
-            'menu' => 'calendrier',
-            'titre_page' => 'Votre Calendrier',
-            'url_evenements' => 'index.php?controleur=calendrier&methode=evenements',
-            'heure_debut' => '00:00:00',
-            'heure_fin' => '24:00:00',
-            'pref_min' => $preferences['heureMin'],
-            'pref_max' => $preferences['heureMax'],
-        ));
+    // Identifiant de l'utilisateur connecté (null si personne)
+    private function getIdentifiantSession(): ?string {
+        $session = $_SESSION['utilisateur'] ?? null;
+        return is_array($session) ? ($session['identifiant'] ?? null) : $session;
     }
 
-    private function getPreferences(): array {
+    // Page du calendrier
+    public function calendrier(): void {
         $preferences = ['heureMin' => '08:00:00', 'heureMax' => '20:00:00'];
 
-        $session = $_SESSION['utilisateur'] ?? null;
-        $identifiant = is_array($session) ? ($session['identifiant'] ?? null) : $session;
-
+        $identifiant = $this->getIdentifiantSession();
         if ($identifiant !== null) {
             $utilisateurDao = new UtilisateurDao($this->getPdo());
             $utilisateur = $utilisateurDao->find($identifiant);
@@ -37,15 +27,23 @@ class ControllerCalendrier extends Controller {
             }
         }
 
-        return $preferences;
+        $template = $this->getTwig()->load('calendrier.html.twig');
+        echo $template->render([
+            'menu' => 'calendrier',
+            'titre_page' => 'Votre Calendrier',
+            'url_evenements' => 'index.php?controller=tache&methode=evenements',
+            'heure_debut' => '00:00:00',
+            'heure_fin' => '24:00:00',
+            'pref_min' => $preferences['heureMin'],
+            'pref_max' => $preferences['heureMax'],
+        ]);
     }
 
+    // Les tâches de l'utilisateur en JSON pour FullCalendar
     public function evenements(): void {
         header('Content-Type: application/json');
 
-        $session = $_SESSION['utilisateur'] ?? null;
-        $identifiant = is_array($session) ? ($session['identifiant'] ?? null) : $session;
-
+        $identifiant = $this->getIdentifiantSession();
         if ($identifiant === null) {
             echo json_encode([]);
             exit;

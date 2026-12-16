@@ -27,20 +27,20 @@
                         </li>
                         {% if session.utilisateur is defined %}
                         <li class="nav-item">
-                            <a class="nav-link text-gray-dark {% if menu == 'calendrier' %}active fw-bold{% endif %}" href="index.php?controleur=calendrier&methode=afficher">Calendrier</a>
+                            <a class="nav-link text-gray-dark {% if menu == 'calendrier' %}active fw-bold{% endif %}" href="index.php?controller=tache&methode=calendrier">Calendrier</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-gray-dark {% if menu == 'profil' %}active fw-bold{% endif %}" href="index.php?controleur=profil&methode=afficher">Mon profil</a>
+                            <a class="nav-link text-gray-dark {% if menu == 'profil' %}active fw-bold{% endif %}" href="index.php?controller=utilisateur&methode=profil">Mon profil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-gray-dark" href="index.php?controleur=connexion&methode=deconnecter">Déconnexion</a>
+                            <a class="nav-link text-gray-dark" href="index.php?controller=utilisateur&methode=deconnexion">Déconnexion</a>
                         </li>
                         {% else %}
                         <li class="nav-item">
-                            <a class="nav-link text-gray-dark {% if menu == 'connexion' %}active fw-bold{% endif %}" href="index.php?controleur=connexion&methode=afficher">Connexion</a>
+                            <a class="nav-link text-gray-dark {% if menu == 'connexion' %}active fw-bold{% endif %}" href="index.php?controller=utilisateur&methode=connexion">Connexion</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-gray-dark {% if menu == 'inscription' %}active fw-bold{% endif %}" href="index.php?controleur=inscription&methode=afficher">Inscription</a>
+                            <a class="nav-link text-gray-dark {% if menu == 'inscription' %}active fw-bold{% endif %}" href="index.php?controller=utilisateur&methode=inscription">Inscription</a>
                         </li>
                         {% endif %}
                         {# Les prochaines pages s'ajoutent ici #}

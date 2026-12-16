@@ -2,8 +2,8 @@
 require_once 'include.php';
 
 try {
-    if (isset($_GET['controleur'])) {
-        $controllerName = $_GET['controleur'];
+    if (isset($_GET['controller'])) {
+        $controllerName = $_GET['controller'];
     } else {
         $controllerName = '';
     }

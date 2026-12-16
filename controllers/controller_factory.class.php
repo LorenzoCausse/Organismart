@@ -7,20 +7,11 @@ class ControllerFactory {
             case 'accueil':
                 $controller = new ControllerAccueil($twig, $loader);
                 break;
-            case 'calendrier':
-                $controller = new ControllerCalendrier($twig, $loader);
+            case 'utilisateur':
+                $controller = new ControllerUtilisateur($twig, $loader);
                 break;
-            case 'profil':
-                $controller = new ControllerProfil($twig, $loader);
-                break;
-            case 'inscription':
-                $controller = new ControllerInscription($twig, $loader);
-                break;
-            case 'connexion':
-                $controller = new ControllerConnexion($twig, $loader);
-                break;
-            case 'newsletter':
-                $controller = new ControllerNewsletter($twig, $loader);
+            case 'tache':
+                $controller = new ControllerTache($twig, $loader);
                 break;
             default:
                 throw new Exception("Le contrôleur $controllerName n'existe pas");
@@ -28,4 +19,3 @@ class ControllerFactory {
         return $controller;
     }
 }
-?>
