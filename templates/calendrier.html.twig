@@ -23,6 +23,13 @@
 {% endblock %}
 
 {% block script %}
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
-  <script src="JS/calendrier.js"></script>
+    <link rel="stylesheet" href="node_modules/fullcalendar/skeleton.css">
+    <link rel="stylesheet" href="node_modules/fullcalendar/themes/forma/theme.css">
+    <link rel="stylesheet" href="node_modules/fullcalendar/themes/forma/palettes/purple.css">
+
+    <script src="node_modules/fullcalendar/all/global.js"></script>
+    <script src="node_modules/fullcalendar/themes/forma/global.js"></script>
+    <script src="JS/calendrier.js"></script>
+    <link rel="stylesheet" href="node_modules/fullcalendar/themes/forma/palettes/purple.css">
+    <link rel="stylesheet" href="CSS/calendrier.css">
 {% endblock %}
