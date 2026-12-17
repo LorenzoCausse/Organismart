@@ -33,7 +33,7 @@
       "closePopup": true, /* Afficher un X pour fermer la bannière */
 
       "showIcon": true, /* Afficher un cookie pour ouvrir le panneau */
-      //"iconSrc": "", /* Optionnel: URL ou image en base64 */
+      "iconSrc": "images/cookie.png", /* Optionnel: URL ou image en base64 */
       "iconPosition": "BottomRight", /* Position de l'icons: (BottomRight - BottomLeft - TopRight - TopLeft) */
 
       "adblocker": false, /* Afficher un message si un Adblocker est détecté */
@@ -45,10 +45,10 @@
 
       "handleBrowserDNTRequest": false, /* Refuser tout par défaut si Do Not Track est activé sur le navigateur */
 
-      "removeCredit": false, /* Retirer le lien de crédit vers tarteaucitron.io */
+      "removeCredit": true, /* Retirer le lien de crédit vers tarteaucitron.io */
       "moreInfoLink": true, /* Afficher le lien En savoir plus */
 
-      "useExternalCss": false, /* Mode expert : désactiver le chargement des fichiers .css tarteaucitron */
+      "useExternalCss": true, /* Mode expert : désactiver le chargement des fichiers .css tarteaucitron */
       "useExternalJs": false, /* Mode expert : désactiver le chargement des fichiers .js tarteaucitron */
 
       //"cookieDomain": ".my-multisite-domaine.fr", /* Optionnel: domaine principal pour partager le consentement avec des sous domaines */
@@ -84,6 +84,7 @@
 
     <meta name="description" content="{% if description is defined %}{{ description }}{% else %}{{ constant('WEBSITE_DESCRIPTION') }}{% endif %}">
     <link rel="stylesheet" type="text/css" href="CSS/styles.css">
+    <link rel="stylesheet" type="text/css" href="CSS/tarteaucitron.css">
     {% block css %}{% endblock %}
     <title>{{ titre_page }} - {{ constant('WEBSITE_TITLE') }}</title>
 </head>
