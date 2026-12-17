@@ -26,45 +26,64 @@ class ControllerTache extends Controller {
             }
         }
 
+        $erreurs = [];
+        $saisie = [];
+ 
+        // Traitement du formulaire AVANT l'affichage de la page
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $titre = trim($this->lireChamp('titre'));
+            $debut = $this->lireChamp('debut');
+            $fin = $this->lireChamp('fin');
+            $lieu = trim($this->lireChamp('lieu'));
+            $desc = trim($this->lireChamp('desc'));
+ 
+            $regles = [
+                'titre' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100],
+                'debut' => ['obligatoire' => true, 'type' => 'dateheure'],
+                'fin' => ['obligatoire' => true, 'type' => 'dateheure', 'dateheure_apres' => 'debut'],
+                'lieu' => ['obligatoire' => false, 'type' => 'string', 'longueur_max' => 100],
+                'desc' => ['obligatoire' => false, 'type' => 'string', 'longueur_max' => 255],
+            ];
+            $saisie = ['titre' => $titre, 'debut' => $debut, 'fin' => $fin, 'lieu' => $lieu, 'desc' => $desc];
+ 
+            $validator = new Validator($regles);
+ 
+            if ($identifiant === null) {
+                $erreurs[] = 'Vous devez être connecté pour ajouter une tâche.';
+            } elseif ($validator->valider($saisie)) {
+                $dtdeb = new DateTime($debut);
+                $dtfin = new DateTime($fin);
+ 
+                $maTache = new Tache(
+                    null, $titre, $desc, $lieu,
+                    $dtdeb->format('H:i'), $dtfin->format('H:i'),
+                    $dtdeb->format('Y-m-d'), $dtfin->format('Y-m-d')
+                );
+                $maTache->setIdentifiantUtilisateur($identifiant);
+ 
+                $tacheDao = new TacheDao($this->getPdo());
+ 
+                if ($tacheDao->insert($maTache)) {
+                    header('Location: index.php?controller=tache&methode=calendrier');
+                    exit;
+                }
+                $erreurs[] = "La tâche n'a pas pu être enregistrée.";
+            } else {
+                $erreurs = $validator->getMessagesErreurs();
+            }
+        }
         $template = $this->getTwig()->load('calendrier.html.twig');
         echo $template->render([
             'menu' => 'calendrier',
             'titre_page' => 'Votre Calendrier',
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
             'url_evenements' => 'index.php?controller=tache&methode=evenements',
             'heure_debut' => '00:00:00',
             'heure_fin' => '24:00:00',
             'pref_min' => $preferences['heureMin'],
             'pref_max' => $preferences['heureMax'],
         ]);
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $titre = $this->lireChamp('titre');
-            $debut = $this->lireChamp('debut');
-            $fin = $this->lireChamp('fin');
-            $lieu = $this->lireChamp('lieu');
-            $desc = $this->lireChamp('desc');
-            $dtdeb = DateTime::createFromFormat('Y-m-d\TH:i', $debut);
-            if ($dtdeb === false) {
-                echo "Date invalide";
-            } 
-            else {
-                $datedeb  = $dtdeb->format('Y-m-d');
-                $heuredeb = $dtdeb->format('H:i');
-            }
-            $dtfin = DateTime::createFromFormat('Y-m-d\TH:i', $fin);
-            if ($dtfin === false) {
-                echo "Date invalide";
-            } 
-            else {
-                $datefin  = $dtfin->format('Y-m-d');
-                $heurefin = $dtfin->format('H:i');
-            }
-            if ($datefin<$datedeb && $heurefin<=$heuredeb) {
-                $maTache=new Tache(null,$titre,$desc,$lieu,$heuredeb,$heurefin,$datedeb,$datefin);
-                $maBase=new TacheDao();
-                $maBase.insert($maTache);
-            }
-        }
     }
 
     // Les tâches de l'utilisateur en JSON pour FullCalendar
