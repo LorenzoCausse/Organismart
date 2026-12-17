@@ -1,0 +1,14 @@
+:root {
+  --fc-forma-primary: var(--bs-primary);
+  --fc-forma-primary-over: color-mix(in srgb, var(--bs-primary) 85%, black);
+  --fc-forma-primary-down: color-mix(in srgb, var(--bs-primary) 70%, black);
+  --fc-forma-primary-foreground: #fff;
+
+  --fc-forma-event: var(--bs-primary);
+  --fc-forma-background-event: var(--bs-primary);
+  --fc-forma-highlight: rgba(var(--bs-primary-rgb), 0.3);
+
+  --fc-forma-background: var(--bs-body-bg);
+  --fc-forma-foreground: var(--bs-body-color);
+  --fc-forma-border: var(--bs-border-color);
+}

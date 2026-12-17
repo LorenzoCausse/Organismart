@@ -11773,13 +11773,13 @@ textarea.form-control-lg {
   max-width: 50px;
 }
 
-.centre {
-  text-align: center;
-}
-
 .accueil_logo {
   height: auto;
   width: 50%;
+}
+
+.fc .fc-non-business {
+  background: rgba(0, 0, 0, 0.055);
 }
 
 /*# sourceMappingURL=styles.css.map */
