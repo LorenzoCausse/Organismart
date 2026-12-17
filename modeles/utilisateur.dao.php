@@ -62,6 +62,46 @@ class UtilisateurDao {
         ]);
     }
 
+    // Récupérer un utilisateur à partir de son email
+    public function findByEmail(string $email): ?Utilisateur {
+        $sql = "SELECT * FROM ORGANISMART_Utilisateur WHERE email = :email";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute(['email' => $email]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $tableauAssoc = $pdoStatement->fetch();
+        return $tableauAssoc ? $this->hydrate($tableauAssoc) : null;
+    }
+
+    // Enregistrer le token de réinitialisation
+    public function sauvegarderResetToken(string $email, string $token, string $expiration): bool {
+        $sql = "UPDATE ORGANISMART_Utilisateur
+                SET resetToken = :token, resetTokenExpiration = :expiration
+                WHERE email = :email";
+        $pdoStatement = $this->pdo->prepare($sql);
+        return $pdoStatement->execute(['token' => $token, 'expiration' => $expiration, 'email' => $email
+        ]);
+    }
+
+    // Trouver un utilisateur via un token encore valide
+    public function findByResetToken(string $token): ?Utilisateur {
+        $sql = "SELECT * FROM ORGANISMART_Utilisateur
+                WHERE resetToken = :token AND resetTokenExpiration > NOW()";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute(['token' => $token]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $tableauAssoc = $pdoStatement->fetch();
+        return $tableauAssoc ? $this->hydrate($tableauAssoc) : null;
+    }
+
+    // Mettre à jour le mot de passe et détruire le token
+    public function updateMotDePasse(string $identifiant, string $nouveauMdp): bool {
+        $sql = "UPDATE ORGANISMART_Utilisateur
+                SET motDePasse = :mdp, resetToken = NULL, resetTokenExpiration = NULL
+                WHERE identifiant = :identifiant";
+        $pdoStatement = $this->pdo->prepare($sql);
+        return $pdoStatement->execute(['mdp' => password_hash($nouveauMdp, PASSWORD_BCRYPT), 'identifiant' => $identifiant]);
+    }
+
     public function hydrate(array $tableauAssoc): Utilisateur {
         $utilisateur = new Utilisateur();
         $utilisateur->setIdentifiant($tableauAssoc['identifiant'] ?? null);

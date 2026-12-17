@@ -25,4 +25,10 @@
 
     define('GOOGLE_ANALYTICS_ID', $config['google']['analytics_id']);
 
+    define('SMTP_HOST', $config['smtp']['host']);
+    define('SMTP_PORT', $config['smtp']['port']);
+    define('SMTP_USER', $config['smtp']['username']);
+    define('SMTP_PASS', $config['smtp']['password']);
+    define('SMTP_FROM_NAME', $config['smtp']['from_name']);
+
 ?>
