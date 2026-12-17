@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     slotMinTime: config.heureDebut,
     slotMaxTime: config.heureFin,
     slotDuration: '00:30:00',
-    slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+    slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },      
     allDaySlot: false,
     nowIndicator: true,
 
