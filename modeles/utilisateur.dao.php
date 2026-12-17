@@ -75,6 +75,49 @@ class UtilisateurDao
         ]);
     }
 
+    public function bloquerUtilisateur(Utilisateur $utilisateur): void
+    {
+
+        $pdoStatement = $this->pdo->prepare(
+            'UPDATE ORGANISMART_Utilisateur
+             SET bloqueDepuis = :dateBloque
+             WHERE identifiant = :identifiant'
+        );
+        $pdoStatement->execute([
+            'dateBloque' => (new DateTime())->format('Y-m-d H:i:s'),
+            'identifiant' => $utilisateur->getIdentifiant()
+        ]);
+    }
+
+    public function debloquerUtilisateur(Utilisateur $utilisateur): void
+    {
+        $pdoStatement = $this->pdo->prepare(
+            'UPDATE ORGANISMART_Utilisateur
+             SET bloqueDepuis = :dateBloque, nbTentativesEchouees = 0
+             WHERE identifiant = :identifiant'
+        );
+        $pdoStatement->execute([
+            'dateBloque' => null,
+            'identifiant' => $utilisateur->getIdentifiant()
+        ]);
+    }
+
+    public function tentativeConnexionEchouee(Utilisateur $utilisateur): void
+    {
+        if ($utilisateur->getNbTentativesEchouees() > 5) {
+            $this->bloquerUtilisateur($utilisateur);
+        } else {
+            $pdoStatement = $this->pdo->prepare(
+                'UPDATE ORGANISMART_Utilisateur
+                 SET nbTentativesEchouees = nbTentativesEchouees + 1
+                 WHERE identifiant = :identifiant'
+            );
+            $pdoStatement->execute([
+                'identifiant' => $utilisateur->getIdentifiant()
+            ]);
+        }
+    }
+
     // Récupérer un utilisateur à partir de son email
     public function findByEmail(string $email): ?Utilisateur {
         $sql = "SELECT * FROM ORGANISMART_Utilisateur WHERE email = :email";
