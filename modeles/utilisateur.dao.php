@@ -75,51 +75,47 @@ class UtilisateurDao
         ]);
     }
 
-    public function bloquerUtilisateur(Utilisateur $utilisateur): void
-    {
+    // Récupérer un utilisateur à partir de son email
+    public function findByEmail(string $email): ?Utilisateur {
+        $sql = "SELECT * FROM ORGANISMART_Utilisateur WHERE email = :email";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute(['email' => $email]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $tableauAssoc = $pdoStatement->fetch();
+        return $tableauAssoc ? $this->hydrate($tableauAssoc) : null;
+    }
 
-        $pdoStatement = $this->pdo->prepare(
-            'UPDATE ORGANISMART_Utilisateur
-             SET bloqueDepuis = :dateBloque
-             WHERE identifiant = :identifiant'
-        );
-        $pdoStatement->execute([
-            'dateBloque' => (new DateTime())->format('Y-m-d H:i:s'),
-            'identifiant' => $utilisateur->getIdentifiant()
+    // Enregistrer le token de réinitialisation
+    public function sauvegarderResetToken(string $email, string $token, string $expiration): bool {
+        $sql = "UPDATE ORGANISMART_Utilisateur
+                SET resetToken = :token, resetTokenExpiration = :expiration
+                WHERE email = :email";
+        $pdoStatement = $this->pdo->prepare($sql);
+        return $pdoStatement->execute(['token' => $token, 'expiration' => $expiration, 'email' => $email
         ]);
     }
 
-    public function debloquerUtilisateur(Utilisateur $utilisateur): void
-    {
-        $pdoStatement = $this->pdo->prepare(
-            'UPDATE ORGANISMART_Utilisateur
-             SET bloqueDepuis = :dateBloque, nbTentativesEchouees = 0
-             WHERE identifiant = :identifiant'
-        );
-        $pdoStatement->execute([
-            'dateBloque' => null,
-            'identifiant' => $utilisateur->getIdentifiant()
-        ]);
+    // Trouver un utilisateur via un token encore valide
+    public function findByResetToken(string $token): ?Utilisateur {
+        $sql = "SELECT * FROM ORGANISMART_Utilisateur
+                WHERE resetToken = :token AND resetTokenExpiration > NOW()";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute(['token' => $token]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $tableauAssoc = $pdoStatement->fetch();
+        return $tableauAssoc ? $this->hydrate($tableauAssoc) : null;
     }
 
-    public function tentativeConnexionEchouee(Utilisateur $utilisateur): void
-    {
-        if ($utilisateur->getNbTentativesEchouees() > 5) {
-            $this->bloquerUtilisateur($utilisateur);
-        } else {
-            $pdoStatement = $this->pdo->prepare(
-                'UPDATE ORGANISMART_Utilisateur
-                 SET nbTentativesEchouees = nbTentativesEchouees + 1
-                 WHERE identifiant = :identifiant'
-            );
-            $pdoStatement->execute([
-                'identifiant' => $utilisateur->getIdentifiant()
-            ]);
-        }
+    // Mettre à jour le mot de passe et détruire le token
+    public function updateMotDePasse(string $identifiant, string $nouveauMdp): bool {
+        $sql = "UPDATE ORGANISMART_Utilisateur
+                SET motDePasse = :mdp, resetToken = NULL, resetTokenExpiration = NULL
+                WHERE identifiant = :identifiant";
+        $pdoStatement = $this->pdo->prepare($sql);
+        return $pdoStatement->execute(['mdp' => password_hash($nouveauMdp, PASSWORD_BCRYPT), 'identifiant' => $identifiant]);
     }
 
-    public function hydrate(array $tableauAssoc): Utilisateur
-    {
+    public function hydrate(array $tableauAssoc): Utilisateur {
         $utilisateur = new Utilisateur();
         $utilisateur->setIdentifiant($tableauAssoc['identifiant'] ?? null);
         $utilisateur->setEmail($tableauAssoc['email'] ?? null);

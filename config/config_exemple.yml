@@ -11,3 +11,9 @@ website:
   language: 'fr'
 google:
   analytics_id: ''
+smtp:
+  host: ''
+  port:
+  username: ''
+  password: ''
+  from_name: ''
