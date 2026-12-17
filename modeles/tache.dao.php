@@ -48,10 +48,11 @@ class TacheDao {
     public function insert(Tache $tache): bool {
         $pdoStatement = $this->pdo->prepare(
             'INSERT INTO ORGANISMART_Tache
-             (titre, heureDeb, heureFin, jourDeb, jourFin, lieu, description, identifiantUtilisateur, identifiantCalendrierImp, estTacheAuto)
-             VALUES (:titre, :heureDeb, :heureFin, :jourDeb, :jourFin, :lieu, :description, :identifiantUtilisateur, :identifiantCalendrierImp, :estTacheAuto)'
+             (code, titre, heureDeb, heureFin, jourDeb, jourFin, lieu, description, identifiantUtilisateur, identifiantCalendrierImp, estTacheAuto)
+             VALUES (:code, :titre, :heureDeb, :heureFin, :jourDeb, :jourFin, :lieu, :description, :identifiantUtilisateur, :identifiantCalendrierImp, :estTacheAuto)'
         );
         return $pdoStatement->execute([
+            'code' => $tache->getCode(),
             'titre' => $tache->getTitre(),
             'heureDeb' => $tache->getHeureDeb(),
             'heureFin' => $tache->getHeureFin(),
