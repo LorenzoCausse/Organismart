@@ -23,4 +23,6 @@
     define('LOGO', 'images\organismart _LOGO.png');
     define('LOGO2', 'images\organismart _LOGO2.png');
 
+    define('GOOGLE_ANALYTICS_ID', $config['google']['analytics_id']);
+
 ?>

@@ -13,12 +13,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     prefMax: element.dataset.prefMax,
   };
 
+  const ajoutTache = document.getElementById('ajoutTache');
+
   const calendrier = new FullCalendar.Calendar(element, {
     initialView: 'timeGridWeek',
     locale: 'fr',
     firstDay: 1,
     height: 'auto',
-    headerToolbar: { left: 'prev,next today', center: 'title', right:''},
+    buttons: {myCustomButton: {text: 'Placer tache',click: function () {ajoutTache.showModal();}}},
+    headerToolbar: { left: 'prev,next today', center: 'title', right:'myCustomButton'},
     todayText: "Aujourd'hui",
     eventColor: '#747272',
 
@@ -32,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     slotMinTime: config.heureDebut,
     slotMaxTime: config.heureFin,
     slotDuration: '00:30:00',
-    slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },      
+    slotHeaderFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
     allDaySlot: false,
     nowIndicator: true,
 
@@ -76,4 +79,9 @@ document.addEventListener('DOMContentLoaded', async function () {
   });
 
   calendrier.render();
+  document.getElementById('fermerAjout').addEventListener('click', () => ajoutTache.close());
+
+ajoutTache.addEventListener('click', (e) => {
+    if (e.target == ajoutTache) ajoutTache.close();
+});
 });

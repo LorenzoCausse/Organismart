@@ -2,10 +2,13 @@
   "dependencies": {
     "bootstrap": "^5.3.3",
     "fullcalendar": "^7.1.4",
+    "tarteaucitronjs": "^1.39.0",
     "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
     "sass": "^1.108.1"
   },
-  "scripts": { "build-css": "sass scss/custom.scss css/styles.css" }
+  "scripts": {
+    "build-css": "sass scss/custom.scss css/styles.css"
+  }
 }
