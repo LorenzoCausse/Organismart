@@ -6,7 +6,6 @@ class ControllerTache extends Controller {
         parent::__construct($twig, $loader);
     }
 
-    // Identifiant de l'utilisateur connecté (null si personne)
     private function getIdentifiantSession(): ?string {
         $session = $_SESSION['utilisateur'] ?? null;
         return is_array($session) ? ($session['identifiant'] ?? null) : $session;

@@ -21,13 +21,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     firstDay: 1,
     height: 'auto',
     customButtons: {myCustomButton: {text: 'Placer tache',click: function () {ajoutTache.showModal();}}},
-    headerToolbar: { left: 'prev,next', center: 'title', right: 'myCustomButton today' },
-    buttonText: { today: "Aujourd'hui"},
-    eventColor: '#4b4b4b',
+    headerToolbar: { left: 'prev,next today', center: 'title', right:'myCustomButton'},
+    todayText: "Aujourd'hui",
+    eventColor: '#747272',
 
     eventDataTransform: function (e) {
         if (e.estTacheAuto) {
-            e.color = '#5a4009';
+            e.color = '#9b6f11';
         }
         return e;
     },
@@ -74,8 +74,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     eventDidMount: function (info) {
       info.el.style.cursor = 'pointer';
-    },
-
+      info.el.style.overflow = 'hidden';
+    }
   });
 
   calendrier.render();
