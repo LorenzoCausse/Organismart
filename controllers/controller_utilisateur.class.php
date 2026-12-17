@@ -1,14 +1,9 @@
 <?php
 
-<<<<<<< HEAD
-class ControllerUtilisateur extends Controller
-{
-=======
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 class ControllerUtilisateur extends Controller {
->>>>>>> mdp_oublie
 
     public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader)
     {
