@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         (e.end ? ' → ' + e.end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '');
       document.getElementById('detail-desc').textContent = e.extendedProps.desc ?? '';
       document.getElementById('detail-lieu').textContent = 'Lieu : ' + (e.extendedProps.lieu ?? '');
+      document.getElementById('detail-code').value = e.id;
       dialogue.showModal();
     },
 
@@ -79,6 +80,12 @@ document.addEventListener('DOMContentLoaded', async function () {
   });
 
   calendrier.render();
+  document.getElementById('formSupprimer').addEventListener('submit', (e) => {
+    if (!confirm('Supprimer cette tâche ?')) e.preventDefault();
+  });
+  dialogue.addEventListener('click', (e) => {
+    if (e.target == dialogue) dialogue.close();
+  });
   document.getElementById('fermerAjout').addEventListener('click', () => ajoutTache.close());
 
 ajoutTache.addEventListener('click', (e) => {

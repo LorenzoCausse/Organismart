@@ -19,13 +19,20 @@
     data-pref-max="{{ pref_max }}"
   ></div>
 
+    //fenetre modale pour afficher le détail de la tache
   <dialog id="detail-evenement">
-    <h2 id="detail-titre" class="h4 mb-3"></h2>
-    <p id="detail-horaire" class="text-muted mb-2"></p>
-    <p id="detail-desc" class="mb-2"></p>
-    <p id="detail-lieu" class="fw-bold mb-4"></p>
-    <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
-  </dialog>
+    <form method="POST" id="formSupprimer" action="index.php?controller=tache&methode=supprimer">
+        <h2 id="detail-titre" class="gray-light"></h2>
+        <p id="detail-horaire" class="gray-light"></p>
+        <p id="detail-desc" class="gray-light"></p>
+        <p id="detail-lieu" class="gray-light"></p>
+        <input type="hidden" name="code" id="detail-code">
+        <button type="button" id="detail-fermer" class="btn btn-primary">Fermer</button>
+        <button type="submit" id="supprimer-tache" class="btn btn-danger">Supprimer</button>
+    </form>
+</dialog>
+
+//fenetre modale pour ajouter une tache
 <dialog id="ajoutTache">
     <form method="POST" id="formTache" action="index.php?controller=tache&methode=calendrier">
         <h2 class="gray-light">Ajouter une tâche</h2>
@@ -38,6 +45,7 @@
         <button type="button" id="fermerAjout" class="btn btn-danger">Annuler</button>
     </form>
 </dialog>
+
 {% if erreurs %}
 <script>document.getElementById('ajoutTache').showModal();</script>
 {% endif %}
