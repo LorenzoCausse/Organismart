@@ -36,6 +36,13 @@ class ControllerTache extends Controller {
             $fin = $this->lireChamp('fin');
             $lieu = trim($this->lireChamp('lieu'));
             $desc = trim($this->lireChamp('desc'));
+            $collab = $this->lireChamp('collabo');
+
+            $collaborateur = array_filter(
+                array_map('trim', explode(',', $collab)),
+                fn($v) => $v !== ''
+            );
+            $collaborateur = array_values($collaborateur);
  
             $regles = [
                 'titre' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100],
@@ -43,14 +50,16 @@ class ControllerTache extends Controller {
                 'fin' => ['obligatoire' => true, 'type' => 'dateheure', 'dateheure_apres' => 'debut'],
                 'lieu' => ['obligatoire' => false, 'type' => 'string', 'longueur_max' => 100],
                 'desc' => ['obligatoire' => false, 'type' => 'string', 'longueur_max' => 255],
+                'collaborateurs' => ['obligatoire' => false, 'type' => 'array', 'utilisateur_existe' => new UtilisateurDao($this->getPdo())],
             ];
-            $saisie = ['titre' => $titre, 'debut' => $debut, 'fin' => $fin, 'lieu' => $lieu, 'desc' => $desc];
- 
+            $saisie = ['titre' => $titre, 'debut' => $debut, 'fin' => $fin, 'lieu' => $lieu, 'desc' => $desc, 'collabo' => $collab];
+            $donnees = $saisie;
+            $donnees['collaborateurs'] = $collaborateur;
             $validator = new Validator($regles);
  
             if ($identifiant === null) {
                 $erreurs[] = 'Vous devez être connecté pour ajouter une tâche.';
-            } elseif ($validator->valider($saisie)) {
+            } elseif ($validator->valider($donnees)) {
                 $dtdeb = new DateTime($debut);
                 $dtfin = new DateTime($fin);
  
@@ -71,6 +80,7 @@ class ControllerTache extends Controller {
             } else {
                 $erreurs = $validator->getMessagesErreurs();
             }
+
         }
         $template = $this->getTwig()->load('calendrier.html.twig');
         echo $template->render([

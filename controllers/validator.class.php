@@ -96,6 +96,11 @@ class Validator
                         $this->messagesErreurs[] = "Le champ $champ doit contenir une date et une heure valides.";
                         $estValide = false;
                     }
+                    elseif ($parametre === 'array' && !is_array($valeur))
+                    {
+                        $this->messagesErreurs[] = "Le champ $champ doit contenir un tableau valide.";
+                        $estValide = false;
+                    }
                     break;
                 case 'longueur_min':
                     if (strlen($valeur) < $parametre)
@@ -168,7 +173,7 @@ class Validator
  
                     if ($dateDebut !== null && $dateFin !== null && $dateFin <= $dateDebut)
                     {
-                        $this->messagesErreurs[] = "La fin doit être après le début.";
+                        $this->messagesErreurs[] = "La date de fin doit être après la date de début.";
                         $estValide = false;
                     }
                     break;
@@ -180,6 +185,17 @@ class Validator
                     {
                         $this->messagesErreurs[] = "La confirmation ne correspond pas à la première saisie.";
                         $estValide = false;
+                    }
+                    break;
+                case 'utilisateur_existe':
+                    // $parametre est un objet UtilisateurDao, $valeur le tableau des identifiants
+                    foreach ($valeur as $identifiantCollab)
+                    {
+                        if (!$parametre->identifiantExiste($identifiantCollab))
+                        {
+                            $this->messagesErreurs[] = "L'utilisateur $identifiantCollab n'existe pas.";
+                            $estValide = false;
+                        }
                     }
                     break;
             }

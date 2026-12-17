@@ -19,7 +19,7 @@
     data-pref-max="{{ pref_max }}"
   ></div>
 
-    //fenetre modale pour afficher le détail de la tache
+    {# fenetre modale pour afficher le détail de la tache #}
   <dialog id="detail-evenement">
     <form method="POST" id="formSupprimer" action="index.php?controller=tache&methode=supprimer">
         <h2 id="detail-titre" class="gray-light"></h2>
@@ -32,7 +32,7 @@
     </form>
 </dialog>
 
-//fenetre modale pour ajouter une tache
+{# fenetre modale pour ajouter une tache #}
 <dialog id="ajoutTache">
     <form method="POST" id="formTache" action="index.php?controller=tache&methode=calendrier">
         <h2 class="gray-light">Ajouter une tâche</h2>
@@ -41,6 +41,7 @@
         <label class="gray-light">Fin <input type="datetime-local" name="fin" class="gray-light" required></label><br><br>
         <label class="gray-light">Lieu <input type="text" name="lieu" class="gray-light"></label><br><br>
         <label class="gray-light">Description <input type="text" name="desc" class="gray-light"></label><br><br>
+        <label class="gray-light">Collaborateurs <input type="text" name="collabo" class="gray-light"></label><br><br>
         <button type="submit" class="btn btn-primary">Ajouter</button>
         <button type="button" id="fermerAjout" class="btn btn-danger">Annuler</button>
     </form>
