@@ -11782,4 +11782,45 @@ textarea.form-control-lg {
   background: rgba(0, 0, 0, 0.055);
 }
 
+.notif-menu {
+  --bs-dropdown-bg: #495057;
+  --bs-dropdown-border-color: #343a40;
+  width: 20rem;
+  max-width: 90vw;
+}
+
+.notif-menu .list-group {
+  --bs-list-group-bg: transparent;
+}
+
+.notif-liste {
+  max-height: 20rem;
+  overflow-y: scroll;
+  direction: rtl;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .notif-liste {
+    scrollbar-width: thin;
+    scrollbar-color: #6c757d #343a40;
+  }
+}
+.notif-liste::-webkit-scrollbar {
+  width: 10px;
+}
+.notif-liste::-webkit-scrollbar-button {
+  display: none;
+}
+.notif-liste::-webkit-scrollbar-track {
+  background: #2b3035;
+  border-radius: 5px;
+  margin-block: 6px;
+}
+.notif-liste::-webkit-scrollbar-thumb {
+  background: #6c757d;
+  border-radius: 5px;
+}
+.notif-liste::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
 /*# sourceMappingURL=styles.css.map */

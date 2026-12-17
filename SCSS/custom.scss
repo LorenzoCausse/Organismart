@@ -1,9 +1,9 @@
 // scss/custom.scss
 
-// 1. Fonctions (obligatoire avant les overrides)
+// Fonctions (obligatoire avant les overrides)
 @import "../node_modules/bootstrap/scss/functions";
 
-// 2. Tes overrides de variables
+// Les overrides de variables
 $primary: #ffbd59;
 $secondary: #ffddaa;
 $danger: #dc3545;
@@ -22,10 +22,10 @@ $theme-colors: (
     "success": $success,
 );
 
-// 3. Tout Bootstrap (inclut variables, maps, mixins, root, etc.)
+// Tout Bootstrap (inclut variables, maps, mixins, root, etc.)
 @import "../node_modules/bootstrap/scss/bootstrap";
 
-// 4. Ton propre CSS
+// 4. CSS personnalisé
 
 .navbar-brand img {
     height: auto;
@@ -41,4 +41,53 @@ $theme-colors: (
 
 .fc .fc-non-business {
   background: rgba(0, 0, 0, 0.055);
+}
+
+.notif-menu {
+    --bs-dropdown-bg: #495057;
+    --bs-dropdown-border-color: #343a40;
+    width: 20rem;
+    max-width: 90vw;
+}
+
+.notif-menu .list-group {
+    --bs-list-group-bg: transparent;
+}
+
+.notif-liste {
+    max-height: 20rem;
+    overflow-y: scroll;
+    direction: rtl;
+
+    // Firefox uniquement
+    @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: #6c757d #343a40;
+    }
+
+    &::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    // Supprime les 2 flèches haut et bas
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    // Piste : extrémités arrondies, avec une marge pour ne pas toucher les bords du panneau
+    &::-webkit-scrollbar-track {
+        background: #2b3035;
+        border-radius: 5px;
+        margin-block: 6px;
+    }
+
+    // Curseur : arrondi sur toute sa forme, donc en haut et en bas
+    &::-webkit-scrollbar-thumb {
+        background: #6c757d;
+        border-radius: 5px;
+
+        &:hover {
+            background: #adb5bd;
+        }
+    }
 }
