@@ -85,7 +85,7 @@ class ControllerUtilisateur extends Controller {
         echo $template->render([
             'menu' => 'connexion',
             'titre_page' => 'Connexion',
-            'erreurs' => $erreurs,
+            'erreurs' => $erreurs,  
         ]);
     }
 
@@ -99,51 +99,78 @@ class ControllerUtilisateur extends Controller {
     public function profil(): void {
         $erreurs = [];
         $success = false;
-
-        $identifiant = $_SESSION['utilisateur']['identifiant'] ?? '';
-
-        if ($identifiant === '') {
+ 
+        $identifiantSession = $_SESSION['utilisateur']['identifiant'] ?? '';
+ 
+        if ($identifiantSession === '') {
             header('Location: index.php?controller=utilisateur&methode=connexion');
             exit;
         }
-
+ 
         $utilisateurDao = new UtilisateurDao($this->getPdo());
-        $utilisateur = $utilisateurDao->find($identifiant);
-
+        $utilisateur = $utilisateurDao->find($identifiantSession);
+ 
         if ($utilisateur === null) {
             header('Location: index.php?controller=utilisateur&methode=connexion');
             exit;
         }
-
+ 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $email = trim($this->lireChamp('email'));
-            $heureMin = $this->lireChamp('heureMin');
-            $heureMax = $this->lireChamp('heureMax');
-
-            $regles = ['email' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100, 'format' => FILTER_VALIDATE_EMAIL], 'heureMin' => ['obligatoire' => true, 'type' => 'heure'], 'heureMax' => ['obligatoire' => true, 'type' => 'heure', 'heure_apres' => 'heureMin']];
-            $donnees = ['email' => $email, 'heureMin' => $heureMin, 'heureMax' => $heureMax];
-
-            $validator = new Validator($regles);
-            $validator->valider($donnees);
-            $erreurs = $validator->getMessagesErreurs();
-
-            if (empty($erreurs)) {
-                if ($email !== $utilisateur->getEmail() && $utilisateurDao->emailExiste($email)) {
-                    $erreurs[] = 'Cette adresse email est déjà utilisée.';
-                } else {
+            $action = $this->lireChamp('action');
+ 
+            if ($action === 'supprimer') {
+                // Suppression du compte
+                if ($utilisateurDao->delete($identifiantSession)) {
+                    session_destroy();
+                    header('Location: index.php');
+                    exit;
+                }
+                $erreurs[] = "Le compte n'a pas pu être supprimé.";
+            } else {
+                // Modification du profil
+                $identifiant = trim($this->lireChamp('identifiant'));
+                $email = trim($this->lireChamp('email'));
+                $heureMin = $this->lireChamp('heureMin');
+                $heureMax = $this->lireChamp('heureMax');
+ 
+                $regles = ['identifiant' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100], 'email' => ['obligatoire' => true, 'type' => 'string', 'longueur_max' => 100, 'format' => FILTER_VALIDATE_EMAIL], 'heureMin' => ['obligatoire' => true, 'type' => 'heure'], 'heureMax' => ['obligatoire' => true, 'type' => 'heure', 'heure_apres' => 'heureMin']];
+                $donnees = ['identifiant' => $identifiant, 'email' => $email, 'heureMin' => $heureMin, 'heureMax' => $heureMax];
+ 
+                $validator = new Validator($regles);
+                $validator->valider($donnees);
+                $erreurs = $validator->getMessagesErreurs();
+ 
+                if (empty($erreurs)) {
+                    if ($identifiant !== $identifiantSession && $utilisateurDao->identifiantExiste($identifiant)) {
+                        $erreurs[] = 'Cet identifiant est déjà utilisé.';
+                    }
+                    if ($email !== $utilisateur->getEmail() && $utilisateurDao->emailExiste($email)) {
+                        $erreurs[] = 'Cette adresse email est déjà utilisée.';
+                    }
+                }
+ 
+                if (empty($erreurs)) {
+                    $utilisateur->setIdentifiant($identifiant);
                     $utilisateur->setEmail($email);
                     $utilisateur->setHeureMin($heureMin);
                     $utilisateur->setHeureMax($heureMax);
-                    $success = $utilisateurDao->updateProfil($utilisateur);
+ 
+                    $success = $utilisateurDao->updateProfil($utilisateur, $identifiantSession);
+ 
+                    if ($success) {
+                        // La session doit suivre le nouvel identifiant
+                        $_SESSION['utilisateur']['identifiant'] = $identifiant;
+                    }
+                } else {
+                    // Réafficher les valeurs saisies après une erreur
+                    $utilisateur->setIdentifiant($identifiant);
+                    $utilisateur->setEmail($email);
+                    $utilisateur->setHeureMin($heureMin);
+                    $utilisateur->setHeureMax($heureMax);
                 }
             }
-
-            // Réafficher les valeurs saisies, y compris après une erreur.
-            $utilisateur->setEmail($email);
-            $utilisateur->setHeureMin($heureMin);
-            $utilisateur->setHeureMax($heureMax);
         }
-
+ 
         $template = $this->getTwig()->load('profil_page.html.twig');
         echo $template->render([
             'menu' => 'profil',

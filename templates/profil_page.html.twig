@@ -18,8 +18,9 @@
         {% endif %}
 
         <form method="post" action="">
+            <input type="hidden" name="action" value="modifier">
             <div class="form-floating mb-3">
-                <input type="text" class="form-control bg-light" id="identifiant" value="{{ utilisateur.identifiant }}" placeholder="Identifiant" readonly disabled>
+                <input type="text" class="form-control" id="identifiant" name="identifiant" value="{{ utilisateur.identifiant }}" maxlength="100" placeholder="Identifiant" required>
                 <label for="identifiant">Identifiant</label>
             </div>
 
@@ -50,6 +51,15 @@
             </div>
 
             <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        </form>
+
+        <hr class="my-5">
+
+        <h2 class="h5 text-danger">Supprimer mon compte</h2>
+        <p>Cette action est définitive : votre compte et toutes vos tâches seront supprimés.</p>
+        <form method="post" action="" onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible.');">
+            <input type="hidden" name="action" value="supprimer">
+            <button type="submit" class="btn btn-danger">Supprimer mon compte</button>
         </form>
     </div>
 

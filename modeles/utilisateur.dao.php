@@ -47,19 +47,39 @@ class UtilisateurDao {
         ]);
     }
 
-    // Modifier email, heureMin, heureMax
-    public function updateProfil(Utilisateur $utilisateur): bool {
+    // Modifier identifiant, email, heureMin, heureMax
+    public function updateProfil(Utilisateur $utilisateur, string $ancienIdentifiant): bool {
         $pdoStatement = $this->pdo->prepare(
             'UPDATE ORGANISMART_Utilisateur
-             SET email = :email, heureMin = :heureMin, heureMax = :heureMax
-             WHERE identifiant = :identifiant'
+             SET identifiant = :nouvelIdentifiant, email = :email, heureMin = :heureMin, heureMax = :heureMax
+             WHERE identifiant = :ancienIdentifiant'
         );
         return $pdoStatement->execute([
+            'nouvelIdentifiant' => $utilisateur->getIdentifiant(),
             'email' => $utilisateur->getEmail(),
             'heureMin' => $utilisateur->getHeureMin(),
             'heureMax' => $utilisateur->getHeureMax(),
-            'identifiant' => $utilisateur->getIdentifiant()
+            'ancienIdentifiant' => $ancienIdentifiant
         ]);
+    }
+
+    // Supprimer le compte et toutes ses tâches (transaction : tout ou rien)
+    public function delete(string $identifiant): bool {
+        try {
+            $this->pdo->beginTransaction();
+
+            $pdoStatement = $this->pdo->prepare('DELETE FROM ORGANISMART_Tache WHERE identifiantUtilisateur = :identifiant');
+            $pdoStatement->execute(['identifiant' => $identifiant]);
+
+            $pdoStatement = $this->pdo->prepare('DELETE FROM ORGANISMART_Utilisateur WHERE identifiant = :identifiant');
+            $pdoStatement->execute(['identifiant' => $identifiant]);
+
+            $this->pdo->commit();
+            return true;
+        } catch (PDOException $e) {
+            $this->pdo->rollBack();
+            return false;
+        }
     }
 
     public function hydrate(array $tableauAssoc): Utilisateur {
