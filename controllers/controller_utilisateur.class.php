@@ -1,13 +1,16 @@
 <?php
 
-class ControllerUtilisateur extends Controller {
+class ControllerUtilisateur extends Controller
+{
 
-    public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader) {
+    public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader)
+    {
         parent::__construct($twig, $loader);
     }
 
     // Page + traitement du formulaire d'inscription
-    public function inscription(): void {
+    public function inscription(): void
+    {
         $erreurs = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -54,7 +57,8 @@ class ControllerUtilisateur extends Controller {
     }
 
     // Page + traitement du formulaire de connexion
-    public function connexion(): void {
+    public function connexion(): void
+    {
         $erreurs = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -71,11 +75,32 @@ class ControllerUtilisateur extends Controller {
                 $utilisateur = $utilisateurDao->find($identifiant);
 
                 if ($utilisateur && password_verify($mdp, $utilisateur->getMotDePasse())) {
-                    $_SESSION['utilisateur'] = ['identifiant' => $utilisateur->getIdentifiant()];
-                    header('Location: index.php');
-                    exit;
+                    if ($utilisateur->getBloqueDepuis() !== NULL) {
+                        $bloqueDepuis = new DateTime($utilisateur->getBloqueDepuis());
+
+                        if ($bloqueDepuis > new DateTime('-5 minutes')) {
+                            $maintenant = new DateTime();
+                            $diff = $bloqueDepuis->diff($maintenant);
+                            $erreurs[] = "L'utilisateur est bloqué depuis moins de 5 minutes, temps actuel :" . $diff->format('%i minutes, %s secondes');
+                        } else {
+                            $utilisateurDao->debloquerUtilisateur($utilisateur);
+                            $_SESSION['utilisateur'] = ['identifiant' => $utilisateur->getIdentifiant()];
+                            header('Location: index.php');
+                            exit;
+                        }
+                    } else {
+                        $utilisateurDao->debloquerUtilisateur($utilisateur);
+                        $_SESSION['utilisateur'] = ['identifiant' => $utilisateur->getIdentifiant()];
+                        header('Location: index.php');
+                        exit;
+                    }
+                } elseif (!$utilisateur) {
+                    $erreurs[] = 'Identifiant inconnu.';
+                } 
+                else {
+                    $utilisateurDao->tentativeConnexionEchouee($utilisateur);
+                    $erreurs[] = 'Identifiant ou mot de passe incorrect.';
                 }
-                $erreurs[] = 'Identifiant ou mot de passe incorrect.';
             } else {
                 $erreurs = $validator->getMessagesErreurs();
             }
@@ -89,14 +114,16 @@ class ControllerUtilisateur extends Controller {
         ]);
     }
 
-    public function deconnexion(): void {
+    public function deconnexion(): void
+    {
         session_destroy();
         header('Location: index.php');
         exit;
     }
 
     // Page profil + modification
-    public function profil(): void {
+    public function profil(): void
+    {
         $erreurs = [];
         $success = false;
 
@@ -109,6 +136,7 @@ class ControllerUtilisateur extends Controller {
 
         $utilisateurDao = new UtilisateurDao($this->getPdo());
         $utilisateur = $utilisateurDao->find($identifiant);
+
 
         if ($utilisateur === null) {
             header('Location: index.php?controller=utilisateur&methode=connexion');

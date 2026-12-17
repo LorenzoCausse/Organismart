@@ -1,21 +1,31 @@
 <?php
 
-class ControllerTache extends Controller {
+class ControllerTache extends Controller
+{
 
-    public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader) {
+    public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader)
+    {
         parent::__construct($twig, $loader);
     }
 
-    private function getIdentifiantSession(): ?string {
+    // Identifiant de l'utilisateur connecté (null si personne)
+    private function getIdentifiantSession(): ?string
+    {
         $session = $_SESSION['utilisateur'] ?? null;
         return is_array($session) ? ($session['identifiant'] ?? null) : $session;
     }
 
     // Page du calendrier
-    public function calendrier(): void {
+    public function calendrier(): void
+    {
         $preferences = ['heureMin' => '08:00:00', 'heureMax' => '20:00:00'];
 
         $identifiant = $this->getIdentifiantSession();
+        if ($identifiant === null) {
+            header('Location: index.php?controller=utilisateur&methode=connexion');
+            exit;
+        }
+
         if ($identifiant !== null) {
             $utilisateurDao = new UtilisateurDao($this->getPdo());
             $utilisateur = $utilisateurDao->find($identifiant);
@@ -104,7 +114,8 @@ class ControllerTache extends Controller {
     }
 
     // Les tâches de l'utilisateur en JSON pour FullCalendar
-    public function evenements(): void {
+    public function evenements(): void
+    {
         header('Content-Type: application/json');
 
         $identifiant = $this->getIdentifiantSession();
