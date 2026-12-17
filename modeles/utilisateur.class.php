@@ -7,6 +7,8 @@ class Utilisateur {
     private ?string $dateCreation;
     private ?string $heureMin;
     private ?string $heureMax;
+    private ?string $bloqueDepuis;
+    private ?int $nbTentativesEchouees;
 
     public function __construct(
         ?string $identifiant = null,
@@ -14,7 +16,9 @@ class Utilisateur {
         ?string $motDePasse = null,
         ?string $dateCreation = null,
         ?string $heureMin = null,
-        ?string $heureMax = null
+        ?string $heureMax = null,
+        ?string $bloqueDepuis = null,
+        ?int $nbTentativesEchouees = null
     ) {
         $this->identifiant = $identifiant;
         $this->email = $email;
@@ -22,6 +26,8 @@ class Utilisateur {
         $this->dateCreation = $dateCreation;
         $this->heureMin = $heureMin;
         $this->heureMax = $heureMax;
+        $this->bloqueDepuis = $bloqueDepuis;
+        $this->nbTentativesEchouees = $nbTentativesEchouees;
     }
 
     public function getIdentifiant(): ?string { return $this->identifiant; }
@@ -41,4 +47,10 @@ class Utilisateur {
 
     public function getHeureMax(): ?string { return $this->heureMax; }
     public function setHeureMax(?string $heureMax): void { $this->heureMax = $heureMax; }
+
+    public function getBloqueDepuis(): ?string { return $this->bloqueDepuis; }
+    public function setBloqueDepuis(?string $bloqueDepuis): void { $this->bloqueDepuis = $bloqueDepuis; }
+
+    public function getNbTentativesEchouees(): ?int { return $this->nbTentativesEchouees; }
+    public function setNbTentativesEchouees(?int $nbTentativesEchouees): void { $this->nbTentativesEchouees = $nbTentativesEchouees; }
 }
