@@ -23,7 +23,7 @@ class ControllerAccueil extends Controller {
 
         $template = $this->getTwig()->load('newsletter.html.twig');
         echo $template->render([
-            'titre_page' => 'Newsletter et cookies'
+            'titre_page' => 'Newsletter'
         ]);
     }
 

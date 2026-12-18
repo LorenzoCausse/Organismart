@@ -31,5 +31,5 @@ try {
 
     $controller->call($methode);
 } catch (Exception $e) {
-    die('Erreur : ' . $e->getMessage());
+    die('Erreur : ' . htmlentities($e->getMessage(), ENT_QUOTES, 'UTF-8'));
 }

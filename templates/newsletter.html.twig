@@ -2,15 +2,14 @@
 
 {% block content %}
 <section class="d-flex flex-column">
-<h2>Veuillez selectionner ce que vous acceptez</h2>
+<h2>Souhaitez-vous recevoir notre newsletter ?</h2>
 
-<form class="mt-4" action="index.php?controller=accueil&methode=afficher">
-    <input class="form-check-input" type="checkbox" name="cookie">
-    <label for="cookie">Accepter les cookies</label><br><br>
-    <input class="form-check-input" type="checkbox" name="newsletter">
-    <label for="newsletter">S'incrire aux newsletter</label><br><br>
-    <input class="btn btn-primary" type="submit" value="suivant"><br><br>
+<form class="mt-4" method="post" action="index.php?controller=accueil&methode=newsletter">
+    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+    <label for="newsletter">S'inscrire à la newsletter</label><br><br>
+    <input class="btn btn-primary" type="submit" value="Suivant"><br><br>
 </form>
-<p>Vos données personnelles seront utilisées selon notre <a href="index.php?controller=accueil&methode=politiqueConfidentialite">politique de confidentialité</a></p>
+<p>Vos données personnelles seront utilisées selon notre <a href="index.php?controller=accueil&methode=politiqueConfidentialite">politique de confidentialité</a>.</p>
+<p>Pour choisir les cookies que vous acceptez, utilisez le bouton <strong>Gestion des cookies</strong> en bas de chaque page.</p>
 </section>
 {% endblock %}

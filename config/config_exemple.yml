@@ -9,3 +9,11 @@ website:
   version: '0.1'
   description: 'Un calendrier intelligent'
   language: 'fr'
+google:
+  analytics_id: ''
+smtp:
+  host: ''
+  port:
+  username: ''
+  password: ''
+  from_name: ''

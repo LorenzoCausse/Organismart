@@ -1,10 +1,10 @@
 <?php
-
+ 
 class Validator
 {
     private array $regles; // Les règles de validation à vérifier
     private array $messagesErreurs = []; // Les messages d'erreurs standardisés.
-
+ 
     /**
      * @brief Constructeur de la classe Validator qui prend en paramètre un tableau de règles de validation.
      *
@@ -14,7 +14,7 @@ class Validator
     {
         $this->regles = $regles;
     }
-
+ 
     /**
      * @brief Valide les données fournies par rapport aux règles de validation définies.
      *
@@ -25,20 +25,20 @@ class Validator
     {
         $valide = true;
         $this->messagesErreurs = []; // Réinitialisation des erreurs à chaque validation
-
+ 
         foreach ($this->regles as $champ => $reglesChamp)
         {
             $valeur = $donnees[$champ] ?? null;
-
+ 
             if (!$this->validerChamp($champ, $valeur, $reglesChamp, $donnees))
             {
                 $valide = false;
             }
         }
-
+ 
         return $valide;
     }
-
+ 
     /**
      * @brief Valide un champ spécifique en fonction de ses règles.
      *
@@ -51,20 +51,20 @@ class Validator
     private function validerChamp(string $champ, mixed $valeur, array $regles, array $donnees): bool
     {
         $estValide = true;
-
+ 
         // 1. Vérification de la règle "obligatoire" avant toute autre validation.
         if (isset($regles['obligatoire']) && $regles['obligatoire'] && empty($valeur))
         {
             $this->messagesErreurs[] = "Le champ $champ est obligatoire.";
             return false; // Arrêter ici si le champ est obligatoire et vide
         }
-
+ 
         // 2. Si le champ est vide et non obligatoire, aucune autre validation n'est nécessaire
         if (empty($valeur) && (!isset($regles['obligatoire']) || !$regles['obligatoire']))
         {
             return true;
         }
-
+ 
         // Validation des autres règles pour les champs non vides ou obligatoires remplis.
         foreach ($regles as $regle => $parametre)
         {
@@ -89,6 +89,11 @@ class Validator
                     elseif ($parametre === 'heure' && $this->heureComplete($valeur) === null)
                     {
                         $this->messagesErreurs[] = "Le champ $champ doit contenir une heure valide.";
+                        $estValide = false;
+                    }
+                    elseif ($parametre === 'dateheure' && $this->lireDateHeure($valeur) === null)
+                    {
+                        $this->messagesErreurs[] = "Le champ $champ doit contenir une date et une heure valides.";
                         $estValide = false;
                     }
                     break;
@@ -148,7 +153,7 @@ class Validator
                     // $parametre contient le nom du champ qui donne l'heure de début.
                     $debut = $this->heureComplete($donnees[$parametre] ?? null);
                     $fin = $this->heureComplete($valeur);
-
+ 
                     // Dans le profil, minuit en heure de fin représente la fin de journée.
                     if ($debut !== null && $fin !== null && $fin !== '00:00:00' && $fin <= $debut)
                     {
@@ -156,10 +161,21 @@ class Validator
                         $estValide = false;
                     }
                     break;
+                case 'dateheure_apres':
+                    // $parametre contient le nom du champ qui donne la date de début.
+                    $dateDebut = $this->lireDateHeure($donnees[$parametre] ?? null);
+                    $dateFin = $this->lireDateHeure($valeur);
+ 
+                    if ($dateDebut !== null && $dateFin !== null && $dateFin <= $dateDebut)
+                    {
+                        $this->messagesErreurs[] = "La fin doit être après le début.";
+                        $estValide = false;
+                    }
+                    break;
                 case 'identique_a':
                     // À l'inscription, on compare la confirmation avec le champ motDePasse.
                     $valeurAConfirmer = $donnees[$parametre] ?? '';
-
+ 
                     if ($valeurAConfirmer !== '' && $valeur !== $valeurAConfirmer)
                     {
                         $this->messagesErreurs[] = "La confirmation ne correspond pas à la première saisie.";
@@ -168,10 +184,10 @@ class Validator
                     break;
             }
         }
-
+ 
         return $estValide;
     }
-
+ 
     /**
      * @brief Vérifie une heure et la met au format HH:MM:SS pour permettre la comparaison.
      *
@@ -184,21 +200,40 @@ class Validator
         {
             return null;
         }
-
+ 
         // Accepte les heures de 00:00 à 23:59, avec ou sans les secondes.
         if (!preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/D', $heure))
         {
             return null;
         }
-
+ 
         if (strlen($heure) === 5)
         {
             return $heure . ':00';
         }
-
+ 
         return $heure;
     }
-
+ 
+    /**
+     * @brief Lit une valeur venant d'un champ datetime-local.
+     *
+     * @param mixed $valeur La valeur du champ (AAAA-MM-JJTHH:MM).
+     * @return DateTime|null La date, ou null si elle est invalide.
+     */
+    private function lireDateHeure(mixed $valeur): ?DateTime
+    {
+        if (!is_string($valeur))
+        {
+            return null;
+        }
+ 
+        $date = DateTime::createFromFormat('!Y-m-d\TH:i', $valeur);
+ 
+        // La comparaison refuse les dates impossibles comme le 31 février.
+        return $date && $date->format('Y-m-d\TH:i') === $valeur ? $date : null;
+    }
+ 
     /**
      * @brief Retourne les messages d'erreur générés lors de la validation.
      *
