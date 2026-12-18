@@ -11814,6 +11814,7 @@ textarea.form-control-lg {
   background: #2b3035;
   border-radius: 5px;
   margin-block: 6px;
+  outline-color: white;
 }
 .notif-liste::-webkit-scrollbar-thumb {
   background: #6c757d;

@@ -1,0 +1,17 @@
+{# Fenetre non modale des Notifications
+Elle n'a pas besoin d'inclure base_template.html.twig #}
+
+<div class="dropdown">
+    <a class="nav-link text-gray-dark me-3" id="btnNotification" role="button" tabindex="0"
+    data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+        <i class="bi bi-bell fs-3"></i>
+    </a>
+
+    <div class="dropdown-menu dropdown-menu-end p-0 shadow notif-menu">
+        <div class="px-3 py-2 border-bottom fw-bold">Notifications</div>
+        <div class="list-group list-group-flush notif-liste">
+            <div class="list-group-item text-body-secondary">Aucune notification</div>
+            
+        </div>
+    </div>
+</div>
