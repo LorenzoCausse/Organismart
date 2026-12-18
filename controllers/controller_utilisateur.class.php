@@ -201,6 +201,7 @@ class ControllerUtilisateur extends Controller {
         $mail->setFrom(SMTP_USER, SMTP_FROM_NAME);
         $mail->addAddress($destinataire);
 
+        $lienResetSafe = htmlentities($lienReset, ENT_QUOTES, 'UTF-8');
         // Contenu du mail
         $mail->isHTML(true);
         $mail->Subject = 'Réinitialisation de votre mot de passe - Organismart';
@@ -208,10 +209,9 @@ class ControllerUtilisateur extends Controller {
             <h2>Réinitialisation de mot de passe</h2>
             <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
             <p>Cliquez sur le lien ci-dessous (valable 1 heure) :</p>
-            <p><a href=\"$lienReset\">Réinitialiser mon mot de passe</a></p>
+            <p><a href=\"$lienResetSafe\">Réinitialiser mon mot de passe</a></p>
             <p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>";
-        $mail->AltBody = "Lien de réinitialisation (valable 1h) : $lienReset";
-
+        $mail->AltBody = "Lien de réinitialisation (valable 1h) : $lienResetSafe";
         return $mail->send();
     }
 
