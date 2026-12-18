@@ -76,9 +76,9 @@ class ControllerTache extends Controller
                 $maTache = new Tache(
                     null, $titre, $desc, $lieu,
                     $dtdeb->format('H:i'), $dtfin->format('H:i'),
-                    $dtdeb->format('Y-m-d'), $dtfin->format('Y-m-d')
+                    $dtdeb->format('Y-m-d'), $dtfin->format('Y-m-d'),
+                    $identifiant
                 );
-                $maTache->setIdentifiantUtilisateur($identifiant);
  
                 $tacheDao = new TacheDao($this->getPdo());
  
@@ -107,20 +107,20 @@ class ControllerTache extends Controller
     }
 
     public function supprimer(): void {
-    $identifiant = $this->getIdentifiantSession();
+        $identifiant = $this->getIdentifiantSession();
 
-    // Supprimer une tâche de l'utilisateur connecté
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $identifiant !== null) {
-        $code = $this->lireChamp('code');
+        // Supprimer une tâche de l'utilisateur connecté
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $identifiant !== null) {
+            $code = $this->lireChamp('code');
 
-        if ($code !== '') {
-            $tacheDao = new TacheDao($this->getPdo());
-            $tacheDao->delete($identifiant, $code);
+            if ($code !== '') {
+                $tacheDao = new TacheDao($this->getPdo());
+                $tacheDao->delete($identifiant, $code);
+            }
         }
-    }
 
-    header('Location: index.php?controller=tache&methode=calendrier');
-    exit;
+        header('Location: index.php?controller=tache&methode=calendrier');
+        exit;
     }
 
     // Les tâches de l'utilisateur en JSON pour FullCalendar
